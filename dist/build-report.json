@@ -9,8 +9,8 @@
     {
       "name": "Lin-arm/GKD_subscription",
       "ok": true,
-      "upstreamVersion": 650,
-      "kb": 1266
+      "upstreamVersion": 652,
+      "kb": 1270
     },
     {
       "name": "ganlinte/GKD-subscription",
