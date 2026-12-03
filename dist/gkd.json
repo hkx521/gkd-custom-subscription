@@ -5,7 +5,7 @@
   "description": "GitHub Actions 每日从多个社区订阅源合并去重：保留全部全局规则组 + 白名单 App 的全部专项规则组（筛选策略见 config.mjs 的 groupPolicy）。",
   "supportUri": "https://github.com/hkx521/gkd-custom-subscription",
   "checkUpdateUrl": "https://raw.githubusercontent.com/hkx521/gkd-custom-subscription/main/dist/gkd.version.json5",
-  "version": 1790898020,
+  "version": 1790898021,
   "globalGroups": [
     {
       "key": 0,
@@ -86,13 +86,14 @@
         },
         {
           "key": 1001052,
-          "matches": "@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount=5][parent.desc=\"virtualNode\"] >4 [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\" || text=\"向上滑动\"][visibleToUser=true]",
+          "matches": "@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount>3][parent.desc=\"virtualNode\"] >(4,5) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\" || text=\"向上滑动\" || text*=\"落地页\" || text*=\"三方APP\"][visibleToUser=true]",
           "snapshotUrls": [
             "https://i.gkd.li/i/32141142",
             "https://i.gkd.li/i/32436976",
             "https://i.gkd.li/i/32437199",
             "https://i.gkd.li/i/35126957",
-            "https://i.gkd.li/i/33348748"
+            "https://i.gkd.li/i/33348748",
+            "https://i.gkd.li/i/35778200"
           ]
         }
       ],
@@ -12437,7 +12438,8 @@
                 "https://i.gkd.li/i/13669682",
                 "https://i.gkd.li/i/14740312",
                 "https://i.gkd.li/i/14325749",
-                "https://i.gkd.li/i/18009276"
+                "https://i.gkd.li/i/18009276",
+                "https://i.gkd.li/i/35779723"
               ],
               "exampleUrls": "https://e.gkd.li/c3980f6b-5459-45fe-b317-5bdc561319dc",
               "key": 1000514
