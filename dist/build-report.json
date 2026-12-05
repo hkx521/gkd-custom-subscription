@@ -9,8 +9,8 @@
     {
       "name": "Lin-arm/GKD_subscription",
       "ok": true,
-      "upstreamVersion": 653,
-      "kb": 1272
+      "upstreamVersion": 654,
+      "kb": 1274
     },
     {
       "name": "ganlinte/GKD-subscription",
@@ -45,7 +45,7 @@
     {
       "name": "AIsouler/gkd-subscription",
       "ok": true,
-      "upstreamVersion": 124,
+      "upstreamVersion": 125,
       "kb": 115
     },
     {
@@ -62,7 +62,7 @@
     }
   ],
   "merged": {
-    "phantomDisableEntriesDropped": 1956,
+    "phantomDisableEntriesDropped": 1958,
     "globalGroupsByCategory": {
       "开屏": 2,
       "更新提示": 2,
