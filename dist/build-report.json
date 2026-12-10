@@ -33,7 +33,7 @@
     {
       "name": "VolcanoSAhrimp/gkd-rule",
       "ok": true,
-      "upstreamVersion": 78,
+      "upstreamVersion": 79,
       "kb": 776
     },
     {
@@ -62,11 +62,12 @@
     }
   ],
   "merged": {
-    "phantomDisableEntriesDropped": 1958,
+    "phantomDisableEntriesDropped": 1950,
     "globalGroupsByCategory": {
       "开屏": 2,
       "更新提示": 2,
       "青少年模式": 2,
+      "其他": 1,
       "通知提示": 2,
       "全屏广告": 1,
       "局部广告": 1,
@@ -126,42 +127,48 @@
       },
       {
         "key": 6,
+        "name": "系统权限弹窗-起点读书",
+        "appOverrides": 9,
+        "from": "VolcanoSAhrimp/gkd-rule :: 系统权限弹窗-起点读书"
+      },
+      {
+        "key": 7,
         "name": "通知提示-全局关闭应用的通知提示",
         "appOverrides": 12,
         "from": "mrlctate/gkd-mrlc :: 通知提示-全局关闭应用的通知提示"
       },
       {
-        "key": 7,
+        "key": 8,
         "name": "全屏广告",
         "appOverrides": 8,
         "from": "MengNianxiaoyao/gkd-subscription :: 全屏广告"
       },
       {
-        "key": 8,
+        "key": 9,
         "name": "局部广告",
         "appOverrides": 8,
         "from": "MengNianxiaoyao/gkd-subscription :: 局部广告"
       },
       {
-        "key": 9,
+        "key": 10,
         "name": "评价提示",
         "appOverrides": 8,
         "from": "MengNianxiaoyao/gkd-subscription :: 评价提示"
       },
       {
-        "key": 10,
+        "key": 11,
         "name": "通知提示",
         "appOverrides": 8,
         "from": "MengNianxiaoyao/gkd-subscription :: 通知提示"
       },
       {
-        "key": 11,
+        "key": 12,
         "name": "权限提示",
         "appOverrides": 8,
         "from": "MengNianxiaoyao/gkd-subscription :: 权限提示"
       },
       {
-        "key": 12,
+        "key": 13,
         "name": "定位提示",
         "appOverrides": 8,
         "from": "MengNianxiaoyao/gkd-subscription :: 定位提示"
