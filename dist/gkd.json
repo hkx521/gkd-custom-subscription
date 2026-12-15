@@ -5,7 +5,7 @@
   "description": "GitHub Actions 每日从多个社区订阅源合并去重：保留全部全局规则组 + 白名单 App 的全部专项规则组（筛选策略见 config.mjs 的 groupPolicy）。",
   "supportUri": "https://github.com/hkx521/gkd-custom-subscription",
   "checkUpdateUrl": "https://raw.githubusercontent.com/hkx521/gkd-custom-subscription/main/dist/gkd.version.json5",
-  "version": 1790898027,
+  "version": 1790898028,
   "globalGroups": [
     {
       "key": 0,
@@ -17,13 +17,13 @@
       "actionMaximum": 2,
       "resetMatch": "app",
       "forcedTime": 10000,
-      "actionCdKey": 1001055,
-      "actionMaximumKey": 1001055,
+      "actionCdKey": 1001058,
+      "actionMaximumKey": 1001058,
       "priorityTime": 10000,
       "disableIfAppGroupMatch": "开屏广告",
       "rules": [
         {
-          "key": 1001055,
+          "key": 1001058,
           "excludeMatches": "([text=\"Submit\" || text=\"书签\" || text=\"NEXT\" || text=\"覆盖\" || text*=\"阅读并同意\" || text=\"跳过空白\"][visibleToUser=true]) || ([text*=\"搜索\" || text=\"历史记录\" || text$=\"在搜\"][text.length>3 && text.length<7][visibleToUser=true]) || ([text$=\"设置\" || text*=\"跳过片\"][text.length<10][visibleToUser=true]) || ([text^=\"选择\"][text*=\"偏好\" || text*=\"兴趣\" || text*=\"喜好\" || text*=\"行业\"][text.length<10][visibleToUser=true])",
           "anyMatches": [
             "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
@@ -65,7 +65,7 @@
           ]
         },
         {
-          "key": 1001056,
+          "key": 1001059,
           "anyMatches": [
             "@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] -(1,2) FrameLayout[text=null][desc=null][(childCount=1 && parent.childCount>2 && parent.getChild(parent.childCount.minus(1)).name$=\"TextView\") || (childCount=3 && getChild(2).name$=\"TextView\")] >(n+6) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\" || text*=\"落地页\" || text*=\"三方APP\"][visibleToUser=true]",
             "@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] <n FrameLayout[childCount>2 && childCount<6][text=null][desc=null] >(1,2) TextView[index=parent.childCount.minus(1)][childCount=0][visibleToUser=true][width<150 && width>height.times(2)]"
@@ -86,7 +86,7 @@
           ]
         },
         {
-          "key": 1001057,
+          "key": 1001060,
           "matches": "@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount>3][parent.desc=\"virtualNode\"] >(4,5) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\" || text=\"向上滑动\" || text*=\"落地页\" || text*=\"三方APP\"][visibleToUser=true]",
           "snapshotUrls": [
             "https://i.gkd.li/i/32141142",
@@ -194,19 +194,20 @@
       "disableIfAppGroupMatch": "更新提示",
       "rules": [
         {
-          "key": 1001058,
+          "key": 1001061,
           "excludeMatches": "([text*=\"全部\"][text*=\"更新\" || text*=\"忽略\"][text.length<7][visibleToUser=true]) || ([text^=\"继续\" || text^=\"仍然\" || text*=\"权限\"][text.length<6][visibleToUser=true]) || ([text*=\"来源\"][visibleToUser=true])",
           "matches": [
             "[text*=\"内测\" || text*=\"测试版\" || text*=\"新版\" || text*=\"更新\" || text*=\"升级\" || text*=\"体验\" || text*=\"內測\" || text*=\"測試版\" || text*=\"升級\" || text*=\"體驗\" || text*=\"Update\" || text*=\"Upgrade\" || text*=\"Experience\"][text!*=\"自动\" && text!*=\"自動\" && text!*=\"成功\" && text!*=\"失败\" && text!*=\"失敗\" && text!*=\"检查更新\" && text!*=\"检测更新\" && text!*=\"卸载\" && name!$=\"EditText\"][childCount=0][visibleToUser=true]",
             "[text*=\"更新\" || text*=\"下载\" || text*=\"安装\" || text*=\"升级\" || text*=\"查看\" || text*=\"体验\" || text*=\"确定\" || text*=\"确认\" || text*=\"应用市场\"][text.length<6][childCount=0][visibleToUser=true]",
-            "([text*=\"不再提醒\" || text$=\"再说\" || text$=\"拒绝\" || text$=\"再想想\" || text*=\"再看看\" || text^=\"忽略\" || text^=\"暂不\" || text^=\"放弃\" || text^=\"取消\" || text$=\"不要\" || text$=\"再說\" || text$=\"暫不\" || text$=\"拒絕\" || text*=\"稍后\" || text^=\"关闭\" || text$=\"Later\" || text^=\"Ignore\" || text^=\"Not now\" || text^=\"Cancel\"][!(text*=\"取消\"&&text*=\"忽略\")][text.length<6][childCount=0][visibleToUser=true]) || ([vid=\"closeIv\" || vid=\"iv_close\" || vid=\"iv_cancel\" || vid=\"close\" || vid=\"Close\" || vid=\"img_close\" || vid=\"btn_close\" || vid=\"ivCancel\" || vid=\"tvCancel\" || vid=\"cancel\" || vid=\"Cancel\" || vid=\"ivClose\" || vid=\"imgClose\" || vid=\"iv_negative\" || vid=\"update_close_icon\" || vid=\"btn_skip_update\" || vid=\"dialog_close\" || vid=\"im_dismiss\"][childCount=0][visibleToUser=true])"
+            "([text*=\"不再提醒\" || text$=\"再说\" || text$=\"拒绝\" || text$=\"再想想\" || text*=\"再看看\" || text^=\"忽略\" || text^=\"暂不\" || text^=\"放弃\" || text^=\"取消\" || text$=\"不要\" || text$=\"再說\" || text$=\"暫不\" || text$=\"拒絕\" || text*=\"稍后\" || text^=\"关闭\" || text$=\"Later\" || text^=\"Ignore\" || text^=\"Not now\" || text^=\"Cancel\"][!(text*=\"取消\"&&text*=\"忽略\")][text.length<6][childCount=0][visibleToUser=true]) || ([vid=\"closeIv\" || vid=\"iv_close\" || vid=\"iv_cancel\" || vid=\"close\" || vid=\"Close\" || vid=\"img_close\" || vid=\"btn_close\" || vid=\"ivCancel\" || vid=\"tvCancel\" || vid=\"cancel\" || vid=\"Cancel\" || vid=\"ivClose\" || vid=\"imgClose\" || vid=\"iv_negative\" || vid=\"update_close_icon\" || vid=\"btn_skip_update\" || vid=\"dialog_close\" || vid=\"im_dismiss\" || vid=\"update_cancel_tv\"][childCount=0][visibleToUser=true])"
           ],
           "snapshotUrls": [
             "https://i.gkd.li/i/24158267",
             "https://i.gkd.li/i/27428213",
             "https://i.gkd.li/i/27470927",
             "https://i.gkd.li/i/32878161",
-            "https://i.gkd.li/i/30968619"
+            "https://i.gkd.li/i/30968619",
+            "https://i.gkd.li/i/36363080"
           ],
           "excludeSnapshotUrls": [
             "https://i.gkd.li/i/17710149",
@@ -281,7 +282,7 @@
       "disableIfAppGroupMatch": "青少年模式",
       "rules": [
         {
-          "key": 1001059,
+          "key": 1001062,
           "matches": [
             "[text*=\"青少年\" || text*=\"未成年\" || text*=\"儿童\"][text*=\"模式\" || text*=\"守护\"][text.length<15][childCount=0][visibleToUser=true]",
             "[text*=\"知道了\" || text*=\"我已知晓\" || text*=\"已满\" || text*=\"不再提\" || text=\"关闭\"][text.length<8][childCount=0][visibleToUser=true]"
@@ -348,7 +349,7 @@
       "rules": [
         {
           "matches": "[text*=\"跳过\"][text.length<10][visibleToUser=true]",
-          "key": 1001060
+          "key": 1001063
         }
       ],
       "apps": [
@@ -429,7 +430,7 @@
       "disableIfAppGroupMatch": "青少年模式",
       "rules": [
         {
-          "key": 1001061,
+          "key": 1001064,
           "matches": [
             "TextView[text=\"未成年人模式\" ||text*=\"青少年模式\"]",
             "TextView[text=\"我知道了\"||text=\"知道了\"]"
@@ -494,7 +495,7 @@
       "disableIfAppGroupMatch": "更新提示",
       "rules": [
         {
-          "key": 1001062,
+          "key": 1001065,
           "matches": [
             "[text=\"更新\"||text=\"确认\"||text=\"立即升级\"||text=\"立即更新\"||text=\"优先体验\"||text=\"马上升级！\"||text=\"立即下载\"]",
             "[text=\"取消\"||text=\"忽略\"||text=\"暂不升级\"||text=\"暂不更新\"||text=\"下次再说\"||text=\"以后再说\"]"
@@ -606,7 +607,7 @@
       "resetMatch": "activity",
       "rules": [
         {
-          "key": 1001063,
+          "key": 1001066,
           "actionDelay": 16000,
           "matches": [
             "[text*=\"起点读书\"]",
@@ -662,7 +663,7 @@
       "actionMaximum": 1,
       "rules": [
         {
-          "key": 1001064,
+          "key": 1001067,
           "excludeMatches": "[text^=\"我已阅读\"||text*=\"协议\"||text$=\"设置\"||text^=\"选商品\"||text*=\"选择\"||text*=\"更新\"||text*=\"新版\"||desc*=\"新版\"||text^=\"发送\"||text*=\"登录\"||text*=\"退款\"||text$=\"应用更新\"||text^=\"删除\"||text*=\"清除\"||text*=\"清空\"||text*=\"播放\"||text=\"浏览器打开\"||text$=\"分享文件\"||text=\"加入黑名单\"][name!$=\".CheckBox\"&&name!$=\".EditText\"&&vid!$=\".checkbox\"][childCount=0][visibleToUser=true]",
           "matches": [
             "[text*=\"通知\" || text=\"广告\" || text$=\"模式\" || text$=\"签到\" || text*=\"是否满意\" || text*=\"喜欢\" || text*=\"好评\" || desc*=\"好评\" || text*=\"评分\" || text*=\"评价\" || text*=\"推送\" || text*=\"免费\" || text*=\"立即\" || text*=\"剪贴板\" || text*=\"开启\" || text*=\"定位\" || text*=\"位置\" || text*=\"调研\" || text*=\"赞助\" || text^=\"好友代取\" || desc*=\"官网\" || text*=\"链接\" || id$=\"image\"][childCount=0][visibleToUser=true][height>0&&width>0&&top>0&&left>0]",
@@ -730,22 +731,22 @@
       "matchTime": 10000,
       "forcedTime": 10000,
       "resetMatch": "activity",
-      "actionCdKey": 1001065,
+      "actionCdKey": 1001068,
       "rules": [
         {
-          "key": 1001065,
+          "key": 1001068,
           "name": "快手SDK-类型1",
           "fastQuery": true,
           "matches": "ImageView[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0] < @ViewGroup[childCount=1][clickable=true] <<n ViewGroup >n [text=\"广告\"][visibleToUser=true]"
         },
         {
-          "key": 1001066,
+          "key": 1001069,
           "name": "快手SDK-类型2",
           "fastQuery": true,
           "matches": "[text=\"跳过\"][name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0] < @ViewGroup[childCount=4][clickable=true] <<n ViewGroup >n [text=\"广告\"][visibleToUser=true]"
         },
         {
-          "key": 1001067,
+          "key": 1001070,
           "name": "快手SDK-类型3",
           "fastQuery": true,
           "matches": "@ImageView[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0] <<n ViewGroup[childCount=3][checked=false] -2 ViewGroup >n [text=\"广告\"][visibleToUser=true]",
@@ -754,7 +755,7 @@
           ]
         },
         {
-          "key": 1001068,
+          "key": 1001071,
           "name": "快手SDK-类型4",
           "matches": "ImageView[childCount=0][text=null] < @ViewGroup[childCount=1][clickable=true][visibleToUser=true] <<(1, 3) ViewGroup +(1, 2, 4) ViewGroup[childCount=2] >(1,3) [text=\"广告\"][visibleToUser=true]",
           "snapshotUrls": [
@@ -765,22 +766,22 @@
           ]
         },
         {
-          "key": 1001069,
+          "key": 1001072,
           "name": "字节SDK-类型1",
           "matches": "[id~=\"(?is).*tt_reward_full_count_down_after_close\"][name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0]"
         },
         {
-          "key": 1001070,
+          "key": 1001073,
           "name": "字节SDK-类型2",
           "matches": "[vid~=\"(?is).*ad_flag_source_layout\"] + [vid~=\"(?is).*iv_close\"][name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0]"
         },
         {
-          "key": 1001071,
+          "key": 1001074,
           "name": "美数SDK-类型1",
           "matches": "[vid~=\"(?is).*ms_activity_sdk_interstitial_cacel\"][name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0]"
         },
         {
-          "key": 1001072,
+          "key": 1001075,
           "name": "腾讯广告-类型1",
           "matches": "ImageView[childCount=0][text=null][desc=null][id=null][visibleToUser=true][width<90 && height<90] < @FrameLayout[index=1||index=2][text=null][desc=null][id=null] <<n FrameLayout > [name$=\"FrameLayout\"||name$=\"ImageView\"][index=parent.childCount.minus(1)] -(1, 2) FrameLayout[childCount>=2] >(2, 3) [text^=\"立即\" || text$=\"详情\" || text^=\"了解\" || text=\"去逛逛\" || text=\"去微信看看\" || text$=\"应用\" || text=\"进入小程序\" || text=\"领取优惠\" || text=\"跳转微信\"]",
           "snapshotUrls": [
@@ -817,7 +818,7 @@
           ]
         },
         {
-          "key": 1001073,
+          "key": 1001076,
           "name": "快手SDK-类型5",
           "fastQuery": true,
           "matches": [
@@ -829,7 +830,7 @@
           ]
         },
         {
-          "key": 1001074,
+          "key": 1001077,
           "name": "腾讯广告-补充",
           "fastQuery": true,
           "anyMatches": [
@@ -843,7 +844,7 @@
           ]
         },
         {
-          "key": 1001075,
+          "key": 1001078,
           "name": "京东广告",
           "fastQuery": true,
           "anyMatches": [
@@ -856,7 +857,7 @@
           ]
         },
         {
-          "key": 1001076,
+          "key": 1001079,
           "name": "字节SDK-反馈",
           "anyMatches": [
             "@Image[childCount=0][text=\"\"][width<60 && height<60] < View[childCount=1] + View +n View > View[childCount=1] > TextView[text$=\"广告\"]",
@@ -913,62 +914,62 @@
       "matchTime": 10000,
       "forcedTime": 10000,
       "resetMatch": "activity",
-      "actionCdKey": 1001077,
+      "actionCdKey": 1001080,
       "rules": [
         {
-          "key": 1001077,
+          "key": 1001080,
           "matches": "[(((vid~=\"(?is)ad.*\"||vid~=\"(?is).*ad\")&&vid*=\"_\")||vid~=\"adIv\"||vid~=\"(?is).*_ad_.*\")&&(!(vid~=\"(?is).*load.*\"))&&(!(vid~=\"(?is).*read.*\"))&&(!(vid~=\"(?is).*add.*\"))&&!(vid~=\"(?is).*ead.*\")][height>0&&width>0] <<n * <n * > * >n [name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(vid~=\"(?is).*dismiss.*\"||vid~=\"(?is).*iv.*\"||vid~=\"(?is).*guide.*\"||vid~=\"(?is).*alert\"||vid~=\"(?is).*notific.*\"||vid~=\"(?is).*dialog.*\"||vid~=\"(?is).*btn.*\"||vid~=\"(?is).*ad.*\"||vid~=\"(?is).*ab.*\"||vid~=\"(?is).*update.*\")&&(vid~=\"(?is).*close.*\"||vid~=\"(?is).*delete.*\"||vid~=\"(?is).*cancel.*\"||vid~=\"(?is).*cancle.*\"||vid~=\"(?is).*exit.*\")||vid~=\"(?is)close.*\"||vid~=\"(?is)ab.*\"||vid~=\"(?is)closeIv.*\"||vid~=\"(?is)ivDelete.*\"||vid~=\"(?is)deleteIv.*\"||vid~=\"(?is)iv_close_bt.*\"||vid~=\"(?is).*_close\"||vid=\"iv_cancel\"||vid=\"ivCancel\"||vid=\"tvCancel\"||vid=\"cancel\"||vid=\"Cancel\"||vid=\"iv_negative\"||vid=\"update_close_icon\"||text=\"\"||desc=\"\"||text=\"×\"||desc=\"×\"||text=\"✕\"||desc=\"✕\"||text=\"퀺\"||desc=\"퀺\"||text=\"\"||desc=\"\"||text=\"\"||desc=\"\"||text=\"\"||desc=\"\"]"
         },
         {
-          "key": 1001078,
+          "key": 1001081,
           "matches": "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][text^=\"广告\"||text$=\"广告\"||text^=\"廣告\"||text$=\"廣告\"||text$=\"限时福利\"||text^=\"热门活动\"||text$=\"热门活动\"||text$=\"限時福利\"||text^=\"限时福利\"||text^=\"限時福利\"||((text~=\"(?is).*AD\"||text~=\"ad\")&&((!(text~=\"(?is).*load.*\"))&&(!(text~=\"(?is).*read.*\"))&&(!(text~=\"(?is).*add.*\"))&&!(text~=\"(?is).*ead.*\")))||(text*=\"申请\"||text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"打开\"||text*=\"获取\"||text*=\"订阅\"||text*=\"接收\"||text~=\"(?is).*Turn on.*\")&&(text*=\"个性化\"||text*=\"推荐\"||text*=\"感兴趣\"||text*=\"個性化\"||text*=\"推薦\"||text*=\"感興趣\"||text*=\"感興趣\")] <n * > [name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((text^=\"不\"||text^=\"现在不要\")&&text$=\"谢谢\")||text$=\"不感兴趣\"||text=\"与我无关\"||text=\"关闭此广告\"||text=\"关闭该广告\"||text=\"關閉此廣告\"||text=\"没兴趣\"||text=\"否\"||text=\"关闭\"||text~=\"跳[\\\\s]+过\"||text~=\"跳[\\\\s]+過\"||text=\"关闭按钮\"||text=\"我没空\"||text=\"不开启\"||text=\"暂时不用\"||text=\"暂时不要\"||text=\"我已知晓\"||text=\"不用了\"||text=\"本次忽略\"||text=\"考虑一下\"||text=\"考慮一下\"||text=\"先不了\"||text=\"不允许\"||text^=\"不了\"||text^=\"不再\"||(text^=\"稍后\"&&text!=\"稍后再看\")||text^=\"忽略\"||text^=\"暂不\"||text^=\"放弃\"||text^=\"放棄\"||text^=\"取消\"||text^=\"关闭\"||text$=\"再说\"||text$=\"拒绝\"||text$=\"再想想\"||text*=\"再看看\"||text$=\"不要\"||text$=\"知道了\"||text$=\"稍后提醒我\"||text$=\"稍後提醒我\"||((text^=\"不\"||text^=\"現在不要\")&&text$=\"謝謝\")||text=\"關閉\"||text=\"關閉按鈕\"||text=\"我已知曉\"||text=\"不開啟\"||text$=\"再說\"||text$=\"拒絕\"||text^=\"暫不\"||text~=\"(?is)close.*\"||text~=\"(?is)not now.*\"||text~=\"(?is)Ignore.*\"||text~=\"(?is)cancel.*\"||text~=\"(?is).*later\"||text~=\"(?is).*refuse\"||text~=\"(?is).*i see\")&&(text!*=\"取消全部\")&&(text!*=\"取消订单\")&&text.length<=7]"
         },
         {
-          "key": 1001079,
+          "key": 1001082,
           "matches": "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][text^=\"广告\"||text$=\"广告\"||text^=\"廣告\"||text$=\"廣告\"||text$=\"限时福利\"||text^=\"热门活动\"||text$=\"热门活动\"||text$=\"限時福利\"||text^=\"限时福利\"||text^=\"限時福利\"||((text~=\"(?is).*AD\"||text~=\"ad\")&&((!(text~=\"(?is).*load.*\"))&&(!(text~=\"(?is).*read.*\"))&&(!(text~=\"(?is).*add.*\"))&&!(text~=\"(?is).*ead.*\")))||(text*=\"申请\"||text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"打开\"||text*=\"获取\"||text*=\"订阅\"||text*=\"接收\"||text~=\"(?is).*Turn on.*\")&&(text*=\"个性化\"||text*=\"推荐\"||text*=\"感兴趣\"||text*=\"個性化\"||text*=\"推薦\"||text*=\"感興趣\"||text*=\"感興趣\")] <n * > * >n [name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((text^=\"不\"||text^=\"现在不要\")&&text$=\"谢谢\")||text$=\"不感兴趣\"||text=\"与我无关\"||text=\"关闭此广告\"||text=\"关闭该广告\"||text=\"關閉此廣告\"||text=\"没兴趣\"||text=\"否\"||text=\"关闭\"||text~=\"跳[\\\\s]+过\"||text~=\"跳[\\\\s]+過\"||text=\"关闭按钮\"||text=\"我没空\"||text=\"不开启\"||text=\"暂时不用\"||text=\"暂时不要\"||text=\"我已知晓\"||text=\"不用了\"||text=\"本次忽略\"||text=\"考虑一下\"||text=\"考慮一下\"||text=\"先不了\"||text=\"不允许\"||text^=\"不了\"||text^=\"不再\"||(text^=\"稍后\"&&text!=\"稍后再看\")||text^=\"忽略\"||text^=\"暂不\"||text^=\"放弃\"||text^=\"放棄\"||text^=\"取消\"||text^=\"关闭\"||text$=\"再说\"||text$=\"拒绝\"||text$=\"再想想\"||text*=\"再看看\"||text$=\"不要\"||text$=\"知道了\"||text$=\"稍后提醒我\"||text$=\"稍後提醒我\"||((text^=\"不\"||text^=\"現在不要\")&&text$=\"謝謝\")||text=\"關閉\"||text=\"關閉按鈕\"||text=\"我已知曉\"||text=\"不開啟\"||text$=\"再說\"||text$=\"拒絕\"||text^=\"暫不\"||text~=\"(?is)close.*\"||text~=\"(?is)not now.*\"||text~=\"(?is)Ignore.*\"||text~=\"(?is)cancel.*\"||text~=\"(?is).*later\"||text~=\"(?is).*refuse\"||text~=\"(?is).*i see\")&&(text!*=\"取消全部\")&&(text!*=\"取消订单\")&&text.length<=7]"
         },
         {
-          "key": 1001080,
+          "key": 1001083,
           "matches": "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][text^=\"广告\"||text$=\"广告\"||text^=\"廣告\"||text$=\"廣告\"||text$=\"限时福利\"||text^=\"热门活动\"||text$=\"热门活动\"||text$=\"限時福利\"||text^=\"限时福利\"||text^=\"限時福利\"||((text~=\"(?is).*AD\"||text~=\"ad\")&&((!(text~=\"(?is).*load.*\"))&&(!(text~=\"(?is).*read.*\"))&&(!(text~=\"(?is).*add.*\"))&&!(text~=\"(?is).*ead.*\")))||(text*=\"申请\"||text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"打开\"||text*=\"获取\"||text*=\"订阅\"||text*=\"接收\"||text~=\"(?is).*Turn on.*\")&&(text*=\"个性化\"||text*=\"推荐\"||text*=\"感兴趣\"||text*=\"個性化\"||text*=\"推薦\"||text*=\"感興趣\"||text*=\"感興趣\")] <<n * <n * > * >n [name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((text^=\"不\"||text^=\"现在不要\")&&text$=\"谢谢\")||text$=\"不感兴趣\"||text=\"与我无关\"||text=\"关闭此广告\"||text=\"关闭该广告\"||text=\"關閉此廣告\"||text=\"没兴趣\"||text=\"否\"||text=\"关闭\"||text~=\"跳[\\\\s]+过\"||text~=\"跳[\\\\s]+過\"||text=\"关闭按钮\"||text=\"我没空\"||text=\"不开启\"||text=\"暂时不用\"||text=\"暂时不要\"||text=\"我已知晓\"||text=\"不用了\"||text=\"本次忽略\"||text=\"考虑一下\"||text=\"考慮一下\"||text=\"先不了\"||text=\"不允许\"||text^=\"不了\"||text^=\"不再\"||(text^=\"稍后\"&&text!=\"稍后再看\")||text^=\"忽略\"||text^=\"暂不\"||text^=\"放弃\"||text^=\"放棄\"||text^=\"取消\"||text^=\"关闭\"||text$=\"再说\"||text$=\"拒绝\"||text$=\"再想想\"||text*=\"再看看\"||text$=\"不要\"||text$=\"知道了\"||text$=\"稍后提醒我\"||text$=\"稍後提醒我\"||((text^=\"不\"||text^=\"現在不要\")&&text$=\"謝謝\")||text=\"關閉\"||text=\"關閉按鈕\"||text=\"我已知曉\"||text=\"不開啟\"||text$=\"再說\"||text$=\"拒絕\"||text^=\"暫不\"||text~=\"(?is)close.*\"||text~=\"(?is)not now.*\"||text~=\"(?is)Ignore.*\"||text~=\"(?is)cancel.*\"||text~=\"(?is).*later\"||text~=\"(?is).*refuse\"||text~=\"(?is).*i see\")&&(text!*=\"取消全部\")&&(text!*=\"取消订单\")&&text.length<=7]"
         },
         {
-          "key": 1001081,
+          "key": 1001084,
           "matches": "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][desc^=\"广告\"||desc$=\"广告\"||desc^=\"廣告\"||desc$=\"廣告\"||desc$=\"限时福利\"||desc^=\"热门活动\"||desc$=\"热门活动\"||desc$=\"限時福利\"||desc^=\"限时福利\"||desc^=\"限時福利\"||((desc~=\"(?is).*AD\"||desc~=\"ad\")&&((!(desc~=\"(?is).*load.*\"))&&(!(desc~=\"(?is).*read.*\"))&&(!(desc~=\"(?is).*add.*\"))&&!(desc~=\"(?is).*ead.*\")))||(desc*=\"申请\"||desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"打开\"||desc*=\"获取\"||desc*=\"订阅\"||desc*=\"接收\"||desc~=\"(?is).*Turn on.*\")&&(desc*=\"个性化\"||desc*=\"推荐\"||desc*=\"感兴趣\"||desc*=\"個性化\"||desc*=\"推薦\"||desc*=\"感興趣\"||desc*=\"感興趣\")] <n * > [name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((desc^=\"不\"||desc^=\"现在不要\")&&desc$=\"谢谢\")||desc$=\"不感兴趣\"||desc=\"与我无关\"||desc=\"关闭此广告\"||desc=\"关闭该广告\"||desc=\"關閉此廣告\"||desc=\"没兴趣\"||desc=\"否\"||desc=\"关闭\"||desc~=\"跳[\\\\s]+过\"||desc~=\"跳[\\\\s]+過\"||desc=\"关闭按钮\"||desc=\"我没空\"||desc=\"不开启\"||desc=\"暂时不用\"||desc=\"暂时不要\"||desc=\"我已知晓\"||desc=\"不用了\"||desc=\"本次忽略\"||desc=\"考虑一下\"||desc=\"考慮一下\"||desc=\"先不了\"||desc=\"不允许\"||desc^=\"不了\"||desc^=\"不再\"||(desc^=\"稍后\"&&desc!=\"稍后再看\")||desc^=\"忽略\"||desc^=\"暂不\"||desc^=\"放弃\"||desc^=\"放棄\"||desc^=\"取消\"||desc^=\"关闭\"||desc$=\"再说\"||desc$=\"拒绝\"||desc$=\"再想想\"||desc*=\"再看看\"||desc$=\"不要\"||desc$=\"知道了\"||desc$=\"稍后提醒我\"||desc$=\"稍後提醒我\"||((desc^=\"不\"||desc^=\"現在不要\")&&desc$=\"謝謝\")||desc=\"關閉\"||desc=\"關閉按鈕\"||desc=\"我已知曉\"||desc=\"不開啟\"||desc$=\"再說\"||desc$=\"拒絕\"||desc^=\"暫不\"||desc~=\"(?is)close.*\"||desc~=\"(?is)not now.*\"||desc~=\"(?is)Ignore.*\"||desc~=\"(?is)cancel.*\"||desc~=\"(?is).*later\"||desc~=\"(?is).*refuse\"||desc~=\"(?is).*i see\")&&(desc!*=\"取消全部\")&&(desc!*=\"取消订单\")&&desc.length<=7]"
         },
         {
-          "key": 1001082,
+          "key": 1001085,
           "matches": "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][desc^=\"广告\"||desc$=\"广告\"||desc^=\"廣告\"||desc$=\"廣告\"||desc$=\"限时福利\"||desc^=\"热门活动\"||desc$=\"热门活动\"||desc$=\"限時福利\"||desc^=\"限时福利\"||desc^=\"限時福利\"||((desc~=\"(?is).*AD\"||desc~=\"ad\")&&((!(desc~=\"(?is).*load.*\"))&&(!(desc~=\"(?is).*read.*\"))&&(!(desc~=\"(?is).*add.*\"))&&!(desc~=\"(?is).*ead.*\")))||(desc*=\"申请\"||desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"打开\"||desc*=\"获取\"||desc*=\"订阅\"||desc*=\"接收\"||desc~=\"(?is).*Turn on.*\")&&(desc*=\"个性化\"||desc*=\"推荐\"||desc*=\"感兴趣\"||desc*=\"個性化\"||desc*=\"推薦\"||desc*=\"感興趣\"||desc*=\"感興趣\")] <n * > * >n [name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((desc^=\"不\"||desc^=\"现在不要\")&&desc$=\"谢谢\")||desc$=\"不感兴趣\"||desc=\"与我无关\"||desc=\"关闭此广告\"||desc=\"关闭该广告\"||desc=\"關閉此廣告\"||desc=\"没兴趣\"||desc=\"否\"||desc=\"关闭\"||desc~=\"跳[\\\\s]+过\"||desc~=\"跳[\\\\s]+過\"||desc=\"关闭按钮\"||desc=\"我没空\"||desc=\"不开启\"||desc=\"暂时不用\"||desc=\"暂时不要\"||desc=\"我已知晓\"||desc=\"不用了\"||desc=\"本次忽略\"||desc=\"考虑一下\"||desc=\"考慮一下\"||desc=\"先不了\"||desc=\"不允许\"||desc^=\"不了\"||desc^=\"不再\"||(desc^=\"稍后\"&&desc!=\"稍后再看\")||desc^=\"忽略\"||desc^=\"暂不\"||desc^=\"放弃\"||desc^=\"放棄\"||desc^=\"取消\"||desc^=\"关闭\"||desc$=\"再说\"||desc$=\"拒绝\"||desc$=\"再想想\"||desc*=\"再看看\"||desc$=\"不要\"||desc$=\"知道了\"||desc$=\"稍后提醒我\"||desc$=\"稍後提醒我\"||((desc^=\"不\"||desc^=\"現在不要\")&&desc$=\"謝謝\")||desc=\"關閉\"||desc=\"關閉按鈕\"||desc=\"我已知曉\"||desc=\"不開啟\"||desc$=\"再說\"||desc$=\"拒絕\"||desc^=\"暫不\"||desc~=\"(?is)close.*\"||desc~=\"(?is)not now.*\"||desc~=\"(?is)Ignore.*\"||desc~=\"(?is)cancel.*\"||desc~=\"(?is).*later\"||desc~=\"(?is).*refuse\"||desc~=\"(?is).*i see\")&&(desc!*=\"取消全部\")&&(desc!*=\"取消订单\")&&desc.length<=7]"
         },
         {
-          "key": 1001083,
+          "key": 1001086,
           "matches": "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][desc^=\"广告\"||desc$=\"广告\"||desc^=\"廣告\"||desc$=\"廣告\"||desc$=\"限时福利\"||desc^=\"热门活动\"||desc$=\"热门活动\"||desc$=\"限時福利\"||desc^=\"限时福利\"||desc^=\"限時福利\"||((desc~=\"(?is).*AD\"||desc~=\"ad\")&&((!(desc~=\"(?is).*load.*\"))&&(!(desc~=\"(?is).*read.*\"))&&(!(desc~=\"(?is).*add.*\"))&&!(desc~=\"(?is).*ead.*\")))||(desc*=\"申请\"||desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"打开\"||desc*=\"获取\"||desc*=\"订阅\"||desc*=\"接收\"||desc~=\"(?is).*Turn on.*\")&&(desc*=\"个性化\"||desc*=\"推荐\"||desc*=\"感兴趣\"||desc*=\"個性化\"||desc*=\"推薦\"||desc*=\"感興趣\"||desc*=\"感興趣\")] <<n * <n * > * >n [name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((desc^=\"不\"||desc^=\"现在不要\")&&desc$=\"谢谢\")||desc$=\"不感兴趣\"||desc=\"与我无关\"||desc=\"关闭此广告\"||desc=\"关闭该广告\"||desc=\"關閉此廣告\"||desc=\"没兴趣\"||desc=\"否\"||desc=\"关闭\"||desc~=\"跳[\\\\s]+过\"||desc~=\"跳[\\\\s]+過\"||desc=\"关闭按钮\"||desc=\"我没空\"||desc=\"不开启\"||desc=\"暂时不用\"||desc=\"暂时不要\"||desc=\"我已知晓\"||desc=\"不用了\"||desc=\"本次忽略\"||desc=\"考虑一下\"||desc=\"考慮一下\"||desc=\"先不了\"||desc=\"不允许\"||desc^=\"不了\"||desc^=\"不再\"||(desc^=\"稍后\"&&desc!=\"稍后再看\")||desc^=\"忽略\"||desc^=\"暂不\"||desc^=\"放弃\"||desc^=\"放棄\"||desc^=\"取消\"||desc^=\"关闭\"||desc$=\"再说\"||desc$=\"拒绝\"||desc$=\"再想想\"||desc*=\"再看看\"||desc$=\"不要\"||desc$=\"知道了\"||desc$=\"稍后提醒我\"||desc$=\"稍後提醒我\"||((desc^=\"不\"||desc^=\"現在不要\")&&desc$=\"謝謝\")||desc=\"關閉\"||desc=\"關閉按鈕\"||desc=\"我已知曉\"||desc=\"不開啟\"||desc$=\"再說\"||desc$=\"拒絕\"||desc^=\"暫不\"||desc~=\"(?is)close.*\"||desc~=\"(?is)not now.*\"||desc~=\"(?is)Ignore.*\"||desc~=\"(?is)cancel.*\"||desc~=\"(?is).*later\"||desc~=\"(?is).*refuse\"||desc~=\"(?is).*i see\")&&(desc!*=\"取消全部\")&&(desc!*=\"取消订单\")&&desc.length<=7]"
         },
         {
-          "key": 1001084,
+          "key": 1001087,
           "matches": "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][text^=\"广告\"||text$=\"广告\"||text^=\"廣告\"||text$=\"廣告\"||text$=\"限时福利\"||text^=\"热门活动\"||text$=\"热门活动\"||text$=\"限時福利\"||text^=\"限时福利\"||text^=\"限時福利\"||((text~=\"(?is).*AD\"||text~=\"ad\")&&((!(text~=\"(?is).*load.*\"))&&(!(text~=\"(?is).*read.*\"))&&(!(text~=\"(?is).*add.*\"))&&!(text~=\"(?is).*ead.*\")))||(text*=\"申请\"||text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"打开\"||text*=\"获取\"||text*=\"订阅\"||text*=\"接收\"||text~=\"(?is).*Turn on.*\")&&(text*=\"个性化\"||text*=\"推荐\"||text*=\"感兴趣\"||text*=\"個性化\"||text*=\"推薦\"||text*=\"感興趣\"||text*=\"感興趣\")] <n * > [name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(vid~=\"(?is).*dismiss.*\"||vid~=\"(?is).*iv.*\"||vid~=\"(?is).*guide.*\"||vid~=\"(?is).*alert\"||vid~=\"(?is).*notific.*\"||vid~=\"(?is).*dialog.*\"||vid~=\"(?is).*btn.*\"||vid~=\"(?is).*ad.*\"||vid~=\"(?is).*ab.*\"||vid~=\"(?is).*update.*\")&&(vid~=\"(?is).*close.*\"||vid~=\"(?is).*delete.*\"||vid~=\"(?is).*cancel.*\"||vid~=\"(?is).*cancle.*\"||vid~=\"(?is).*exit.*\")||vid~=\"(?is)close.*\"||vid~=\"(?is)ab.*\"||vid~=\"(?is)closeIv.*\"||vid~=\"(?is)ivDelete.*\"||vid~=\"(?is)deleteIv.*\"||vid~=\"(?is)iv_close_bt.*\"||vid~=\"(?is).*_close\"||vid=\"iv_cancel\"||vid=\"ivCancel\"||vid=\"tvCancel\"||vid=\"cancel\"||vid=\"Cancel\"||vid=\"iv_negative\"||vid=\"update_close_icon\"||text=\"\"||desc=\"\"||text=\"×\"||desc=\"×\"||text=\"✕\"||desc=\"✕\"||text=\"퀺\"||desc=\"퀺\"||text=\"\"||desc=\"\"||text=\"\"||desc=\"\"||text=\"\"||desc=\"\"]"
         },
         {
-          "key": 1001085,
+          "key": 1001088,
           "matches": "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][text^=\"广告\"||text$=\"广告\"||text^=\"廣告\"||text$=\"廣告\"||text$=\"限时福利\"||text^=\"热门活动\"||text$=\"热门活动\"||text$=\"限時福利\"||text^=\"限时福利\"||text^=\"限時福利\"||((text~=\"(?is).*AD\"||text~=\"ad\")&&((!(text~=\"(?is).*load.*\"))&&(!(text~=\"(?is).*read.*\"))&&(!(text~=\"(?is).*add.*\"))&&!(text~=\"(?is).*ead.*\")))||(text*=\"申请\"||text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"打开\"||text*=\"获取\"||text*=\"订阅\"||text*=\"接收\"||text~=\"(?is).*Turn on.*\")&&(text*=\"个性化\"||text*=\"推荐\"||text*=\"感兴趣\"||text*=\"個性化\"||text*=\"推薦\"||text*=\"感興趣\"||text*=\"感興趣\")] <n * > * >n [name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(vid~=\"(?is).*dismiss.*\"||vid~=\"(?is).*iv.*\"||vid~=\"(?is).*guide.*\"||vid~=\"(?is).*alert\"||vid~=\"(?is).*notific.*\"||vid~=\"(?is).*dialog.*\"||vid~=\"(?is).*btn.*\"||vid~=\"(?is).*ad.*\"||vid~=\"(?is).*ab.*\"||vid~=\"(?is).*update.*\")&&(vid~=\"(?is).*close.*\"||vid~=\"(?is).*delete.*\"||vid~=\"(?is).*cancel.*\"||vid~=\"(?is).*cancle.*\"||vid~=\"(?is).*exit.*\")||vid~=\"(?is)close.*\"||vid~=\"(?is)ab.*\"||vid~=\"(?is)closeIv.*\"||vid~=\"(?is)ivDelete.*\"||vid~=\"(?is)deleteIv.*\"||vid~=\"(?is)iv_close_bt.*\"||vid~=\"(?is).*_close\"||vid=\"iv_cancel\"||vid=\"ivCancel\"||vid=\"tvCancel\"||vid=\"cancel\"||vid=\"Cancel\"||vid=\"iv_negative\"||vid=\"update_close_icon\"||text=\"\"||desc=\"\"||text=\"×\"||desc=\"×\"||text=\"✕\"||desc=\"✕\"||text=\"퀺\"||desc=\"퀺\"||text=\"\"||desc=\"\"||text=\"\"||desc=\"\"||text=\"\"||desc=\"\"]"
         },
         {
-          "key": 1001086,
+          "key": 1001089,
           "matches": "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][text^=\"广告\"||text$=\"广告\"||text^=\"廣告\"||text$=\"廣告\"||text$=\"限时福利\"||text^=\"热门活动\"||text$=\"热门活动\"||text$=\"限時福利\"||text^=\"限时福利\"||text^=\"限時福利\"||((text~=\"(?is).*AD\"||text~=\"ad\")&&((!(text~=\"(?is).*load.*\"))&&(!(text~=\"(?is).*read.*\"))&&(!(text~=\"(?is).*add.*\"))&&!(text~=\"(?is).*ead.*\")))||(text*=\"申请\"||text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"打开\"||text*=\"获取\"||text*=\"订阅\"||text*=\"接收\"||text~=\"(?is).*Turn on.*\")&&(text*=\"个性化\"||text*=\"推荐\"||text*=\"感兴趣\"||text*=\"個性化\"||text*=\"推薦\"||text*=\"感興趣\"||text*=\"感興趣\")] <<n * <n * > * >n [name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(vid~=\"(?is).*dismiss.*\"||vid~=\"(?is).*iv.*\"||vid~=\"(?is).*guide.*\"||vid~=\"(?is).*alert\"||vid~=\"(?is).*notific.*\"||vid~=\"(?is).*dialog.*\"||vid~=\"(?is).*btn.*\"||vid~=\"(?is).*ad.*\"||vid~=\"(?is).*ab.*\"||vid~=\"(?is).*update.*\")&&(vid~=\"(?is).*close.*\"||vid~=\"(?is).*delete.*\"||vid~=\"(?is).*cancel.*\"||vid~=\"(?is).*cancle.*\"||vid~=\"(?is).*exit.*\")||vid~=\"(?is)close.*\"||vid~=\"(?is)ab.*\"||vid~=\"(?is)closeIv.*\"||vid~=\"(?is)ivDelete.*\"||vid~=\"(?is)deleteIv.*\"||vid~=\"(?is)iv_close_bt.*\"||vid~=\"(?is).*_close\"||vid=\"iv_cancel\"||vid=\"ivCancel\"||vid=\"tvCancel\"||vid=\"cancel\"||vid=\"Cancel\"||vid=\"iv_negative\"||vid=\"update_close_icon\"||text=\"\"||desc=\"\"||text=\"×\"||desc=\"×\"||text=\"✕\"||desc=\"✕\"||text=\"퀺\"||desc=\"퀺\"||text=\"\"||desc=\"\"||text=\"\"||desc=\"\"||text=\"\"||desc=\"\"]"
         },
         {
-          "key": 1001087,
+          "key": 1001090,
           "matches": "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][desc^=\"广告\"||desc$=\"广告\"||desc^=\"廣告\"||desc$=\"廣告\"||desc$=\"限时福利\"||desc^=\"热门活动\"||desc$=\"热门活动\"||desc$=\"限時福利\"||desc^=\"限时福利\"||desc^=\"限時福利\"||((desc~=\"(?is).*AD\"||desc~=\"ad\")&&((!(desc~=\"(?is).*load.*\"))&&(!(desc~=\"(?is).*read.*\"))&&(!(desc~=\"(?is).*add.*\"))&&!(desc~=\"(?is).*ead.*\")))||(desc*=\"申请\"||desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"打开\"||desc*=\"获取\"||desc*=\"订阅\"||desc*=\"接收\"||desc~=\"(?is).*Turn on.*\")&&(desc*=\"个性化\"||desc*=\"推荐\"||desc*=\"感兴趣\"||desc*=\"個性化\"||desc*=\"推薦\"||desc*=\"感興趣\"||desc*=\"感興趣\")] <n * > [name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(vid~=\"(?is).*dismiss.*\"||vid~=\"(?is).*iv.*\"||vid~=\"(?is).*guide.*\"||vid~=\"(?is).*alert\"||vid~=\"(?is).*notific.*\"||vid~=\"(?is).*dialog.*\"||vid~=\"(?is).*btn.*\"||vid~=\"(?is).*ad.*\"||vid~=\"(?is).*ab.*\"||vid~=\"(?is).*update.*\")&&(vid~=\"(?is).*close.*\"||vid~=\"(?is).*delete.*\"||vid~=\"(?is).*cancel.*\"||vid~=\"(?is).*cancle.*\"||vid~=\"(?is).*exit.*\")||vid~=\"(?is)close.*\"||vid~=\"(?is)ab.*\"||vid~=\"(?is)closeIv.*\"||vid~=\"(?is)ivDelete.*\"||vid~=\"(?is)deleteIv.*\"||vid~=\"(?is)iv_close_bt.*\"||vid~=\"(?is).*_close\"||vid=\"iv_cancel\"||vid=\"ivCancel\"||vid=\"tvCancel\"||vid=\"cancel\"||vid=\"Cancel\"||vid=\"iv_negative\"||vid=\"update_close_icon\"||text=\"\"||desc=\"\"||text=\"×\"||desc=\"×\"||text=\"✕\"||desc=\"✕\"||text=\"퀺\"||desc=\"퀺\"||text=\"\"||desc=\"\"||text=\"\"||desc=\"\"||text=\"\"||desc=\"\"]"
         },
         {
-          "key": 1001088,
+          "key": 1001091,
           "matches": "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][desc^=\"广告\"||desc$=\"广告\"||desc^=\"廣告\"||desc$=\"廣告\"||desc$=\"限时福利\"||desc^=\"热门活动\"||desc$=\"热门活动\"||desc$=\"限時福利\"||desc^=\"限时福利\"||desc^=\"限時福利\"||((desc~=\"(?is).*AD\"||desc~=\"ad\")&&((!(desc~=\"(?is).*load.*\"))&&(!(desc~=\"(?is).*read.*\"))&&(!(desc~=\"(?is).*add.*\"))&&!(desc~=\"(?is).*ead.*\")))||(desc*=\"申请\"||desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"打开\"||desc*=\"获取\"||desc*=\"订阅\"||desc*=\"接收\"||desc~=\"(?is).*Turn on.*\")&&(desc*=\"个性化\"||desc*=\"推荐\"||desc*=\"感兴趣\"||desc*=\"個性化\"||desc*=\"推薦\"||desc*=\"感興趣\"||desc*=\"感興趣\")] <n * > * >n [name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(vid~=\"(?is).*dismiss.*\"||vid~=\"(?is).*iv.*\"||vid~=\"(?is).*guide.*\"||vid~=\"(?is).*alert\"||vid~=\"(?is).*notific.*\"||vid~=\"(?is).*dialog.*\"||vid~=\"(?is).*btn.*\"||vid~=\"(?is).*ad.*\"||vid~=\"(?is).*ab.*\"||vid~=\"(?is).*update.*\")&&(vid~=\"(?is).*close.*\"||vid~=\"(?is).*delete.*\"||vid~=\"(?is).*cancel.*\"||vid~=\"(?is).*cancle.*\"||vid~=\"(?is).*exit.*\")||vid~=\"(?is)close.*\"||vid~=\"(?is)ab.*\"||vid~=\"(?is)closeIv.*\"||vid~=\"(?is)ivDelete.*\"||vid~=\"(?is)deleteIv.*\"||vid~=\"(?is)iv_close_bt.*\"||vid~=\"(?is).*_close\"||vid=\"iv_cancel\"||vid=\"ivCancel\"||vid=\"tvCancel\"||vid=\"cancel\"||vid=\"Cancel\"||vid=\"iv_negative\"||vid=\"update_close_icon\"||text=\"\"||desc=\"\"||text=\"×\"||desc=\"×\"||text=\"✕\"||desc=\"✕\"||text=\"퀺\"||desc=\"퀺\"||text=\"\"||desc=\"\"||text=\"\"||desc=\"\"||text=\"\"||desc=\"\"]"
         },
         {
-          "key": 1001089,
+          "key": 1001092,
           "matches": "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][desc^=\"广告\"||desc$=\"广告\"||desc^=\"廣告\"||desc$=\"廣告\"||desc$=\"限时福利\"||desc^=\"热门活动\"||desc$=\"热门活动\"||desc$=\"限時福利\"||desc^=\"限时福利\"||desc^=\"限時福利\"||((desc~=\"(?is).*AD\"||desc~=\"ad\")&&((!(desc~=\"(?is).*load.*\"))&&(!(desc~=\"(?is).*read.*\"))&&(!(desc~=\"(?is).*add.*\"))&&!(desc~=\"(?is).*ead.*\")))||(desc*=\"申请\"||desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"打开\"||desc*=\"获取\"||desc*=\"订阅\"||desc*=\"接收\"||desc~=\"(?is).*Turn on.*\")&&(desc*=\"个性化\"||desc*=\"推荐\"||desc*=\"感兴趣\"||desc*=\"個性化\"||desc*=\"推薦\"||desc*=\"感興趣\"||desc*=\"感興趣\")] <<n * <n * > * >n [name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(vid~=\"(?is).*dismiss.*\"||vid~=\"(?is).*iv.*\"||vid~=\"(?is).*guide.*\"||vid~=\"(?is).*alert\"||vid~=\"(?is).*notific.*\"||vid~=\"(?is).*dialog.*\"||vid~=\"(?is).*btn.*\"||vid~=\"(?is).*ad.*\"||vid~=\"(?is).*ab.*\"||vid~=\"(?is).*update.*\")&&(vid~=\"(?is).*close.*\"||vid~=\"(?is).*delete.*\"||vid~=\"(?is).*cancel.*\"||vid~=\"(?is).*cancle.*\"||vid~=\"(?is).*exit.*\")||vid~=\"(?is)close.*\"||vid~=\"(?is)ab.*\"||vid~=\"(?is)closeIv.*\"||vid~=\"(?is)ivDelete.*\"||vid~=\"(?is)deleteIv.*\"||vid~=\"(?is)iv_close_bt.*\"||vid~=\"(?is).*_close\"||vid=\"iv_cancel\"||vid=\"ivCancel\"||vid=\"tvCancel\"||vid=\"cancel\"||vid=\"Cancel\"||vid=\"iv_negative\"||vid=\"update_close_icon\"||text=\"\"||desc=\"\"||text=\"×\"||desc=\"×\"||text=\"✕\"||desc=\"✕\"||text=\"퀺\"||desc=\"퀺\"||text=\"\"||desc=\"\"||text=\"\"||desc=\"\"||text=\"\"||desc=\"\"]"
         },
         {
-          "key": 1001090,
+          "key": 1001093,
           "name": "卡片广告-类型1",
           "fastQuery": true,
           "matches": "@ImageView[childCount=0][visibleToUser=true] < FrameLayout[childCount=1] - LinearLayout[childCount=2] > [text=\"下载应用\" || text=\"立即下载\" || text=\"查看详情\" || text=\"领取优惠\" || text=\"进入小程序\" || text=\"了解更多\"][visibleToUser=true]",
@@ -980,7 +981,7 @@
           ]
         },
         {
-          "key": 1001091,
+          "key": 1001094,
           "name": "卡片广告-类型2",
           "fastQuery": true,
           "matches": "@View[clickable=true][childCount=0][visibleToUser=true] < FrameLayout[desc^=\"dislike\"] + FrameLayout >2 [text=\"广告\"]",
@@ -1036,11 +1037,11 @@
       "matchTime": 10000,
       "forcedTime": 10000,
       "resetMatch": "activity",
-      "actionCdKey": 1001092,
-      "actionMaximumKey": 1001092,
+      "actionCdKey": 1001095,
+      "actionMaximumKey": 1001095,
       "rules": [
         {
-          "key": 1001092,
+          "key": 1001095,
           "matches": [
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][((text*=\"给\"||text*=\"赏\"||text*=\"来个\"||text*=\"一下\"||text*=\"app\"||text*=\"喜欢\"||text*=\"诚邀\"||text*=\"前进的动力\")&&(text*=\"好评\"||text*=\"评分\"||text*=\"评价\"||text*=\"鼓励\"||text*=\"Rate\"||text*=\"吗？\"||text*=\"调研\"))&&(text!*=\"成功\"&&text!*=\"失败\"&&(text!*=\"已\"||text*=\"已知\"))||name$=\".RatingBar\"]",
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((text*=\"吐槽\"||text*=\"好评\"||text*=\"鼓励一下\"||text*=\"评价\"||text*=\"评分\"||text*=\"提意见\")||(text=\"确定\"||text=\"提交\"||text=\"满意\"||text=\"马上参加\"||text~=\"RATE NOW\"||text~=\"(?is).*Love it.*\"))&&text.length<9)||vid~=\"(?is).*star.*\"]",
@@ -1048,7 +1049,7 @@
           ]
         },
         {
-          "key": 1001093,
+          "key": 1001096,
           "matches": [
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][((desc*=\"给\"||desc*=\"赏\"||desc*=\"来个\"||desc*=\"一下\"||desc*=\"app\"||desc*=\"喜欢\"||desc*=\"诚邀\"||desc*=\"前进的动力\")&&(desc*=\"好评\"||desc*=\"评分\"||desc*=\"评价\"||desc*=\"鼓励\"||desc*=\"Rate\"||desc*=\"吗？\"||desc*=\"调研\"))&&(desc!*=\"成功\"&&desc!*=\"失败\"&&(desc!*=\"已\"||desc*=\"已知\"))||name$=\".RatingBar\"]",
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((desc*=\"吐槽\"||desc*=\"好评\"||desc*=\"鼓励一下\"||desc*=\"评价\"||desc*=\"评分\"||desc*=\"提意见\")||(desc=\"确定\"||desc=\"提交\"||desc=\"满意\"||desc=\"马上参加\"||desc~=\"RATE NOW\"||desc~=\"(?is).*Love it.*\"))&&desc.length<9)||vid~=\"(?is).*star.*\"]",
@@ -1056,7 +1057,7 @@
           ]
         },
         {
-          "key": 1001094,
+          "key": 1001097,
           "matches": [
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][((text*=\"给\"||text*=\"赏\"||text*=\"来个\"||text*=\"一下\"||text*=\"app\"||text*=\"喜欢\"||text*=\"诚邀\"||text*=\"前进的动力\")&&(text*=\"好评\"||text*=\"评分\"||text*=\"评价\"||text*=\"鼓励\"||text*=\"Rate\"||text*=\"吗？\"||text*=\"调研\"))&&(text!*=\"成功\"&&text!*=\"失败\"&&(text!*=\"已\"||text*=\"已知\"))||name$=\".RatingBar\"]",
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((text*=\"吐槽\"||text*=\"好评\"||text*=\"鼓励一下\"||text*=\"评价\"||text*=\"评分\"||text*=\"提意见\")||(text=\"确定\"||text=\"提交\"||text=\"满意\"||text=\"马上参加\"||text~=\"RATE NOW\"||text~=\"(?is).*Love it.*\"))&&text.length<9)||vid~=\"(?is).*star.*\"]",
@@ -1064,7 +1065,7 @@
           ]
         },
         {
-          "key": 1001095,
+          "key": 1001098,
           "matches": [
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][((desc*=\"给\"||desc*=\"赏\"||desc*=\"来个\"||desc*=\"一下\"||desc*=\"app\"||desc*=\"喜欢\"||desc*=\"诚邀\"||desc*=\"前进的动力\")&&(desc*=\"好评\"||desc*=\"评分\"||desc*=\"评价\"||desc*=\"鼓励\"||desc*=\"Rate\"||desc*=\"吗？\"||desc*=\"调研\"))&&(desc!*=\"成功\"&&desc!*=\"失败\"&&(desc!*=\"已\"||desc*=\"已知\"))||name$=\".RatingBar\"]",
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((desc*=\"吐槽\"||desc*=\"好评\"||desc*=\"鼓励一下\"||desc*=\"评价\"||desc*=\"评分\"||desc*=\"提意见\")||(desc=\"确定\"||desc=\"提交\"||desc=\"满意\"||desc=\"马上参加\"||desc~=\"RATE NOW\"||desc~=\"(?is).*Love it.*\"))&&desc.length<9)||vid~=\"(?is).*star.*\"]",
@@ -1117,10 +1118,10 @@
       "matchTime": 10000,
       "forcedTime": 10000,
       "resetMatch": "activity",
-      "actionCdKey": 1001096,
+      "actionCdKey": 1001099,
       "rules": [
         {
-          "key": 1001096,
+          "key": 1001099,
           "matches": [
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(text*=\"将使用\"||text*=\"可能错过\"||text*=\"是否允许\"||text*=\"申请\"||text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"打开\"||text*=\"获取\"||text*=\"获得\"||text*=\"订阅\"||text*=\"接收\"||text~=\"(?is).*Turn on.*\"||text~=\"(?is).*Enable.*\")&&(text*=\"通知\"||text*=\"推送\"||text*=\"消息\"||text~=\"(?is).*notification.*\")&&(text!*=\"定位\"&&text!*=\"位置\"&&!(text~=\"(?is).*location.*\")&&(text!*=\"权限\"||text*=\"通知权限\"||text*=\"通知栏权限\")&&text!*=\"成功\"&&text!*=\"失败\"&&(text!*=\"已\"||text*=\"已知\"))]",
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((text*=\"打开\"||text*=\"開啟\"||text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"设置\"||text*=\"允许\")&&(text*=\"通知\"||text*=\"推送\"))||text=\"是\"||text=\"好\"||text=\"启用\"||text=\"确认\"||text=\"确定\"||text=\"同意\"||text=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text=\"设置\"||text=\"允许\"||text=\"好的\"||((text*=\"去\"||text*=\"立即\"||text*=\"立刻\"||text*=\"马上\"||text*=\"前往\"||text*=\"现在\")&&(text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"设置\"||text*=\"授权\"))||text=\"尝试一下\"||text=\"开启设置\"||text=\"立即打开\"||text~=\"Authorize\"||text~=\"Let’s go\")&&text.length<10]",
@@ -1128,7 +1129,7 @@
           ]
         },
         {
-          "key": 1001097,
+          "key": 1001100,
           "matches": [
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(desc*=\"将使用\"||desc*=\"可能错过\"||desc*=\"是否允许\"||desc*=\"申请\"||desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"打开\"||desc*=\"获取\"||desc*=\"获得\"||desc*=\"订阅\"||desc*=\"接收\"||desc~=\"(?is).*Turn on.*\"||desc~=\"(?is).*Enable.*\")&&(desc*=\"通知\"||desc*=\"推送\"||desc*=\"消息\"||desc~=\"(?is).*notification.*\")&&(desc!*=\"定位\"&&desc!*=\"位置\"&&!(desc~=\"(?is).*location.*\")&&(desc!*=\"权限\"||desc*=\"通知权限\"||desc*=\"通知栏权限\")&&desc!*=\"成功\"&&desc!*=\"失败\"&&(desc!*=\"已\"||desc*=\"已知\"))]",
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((desc*=\"打开\"||desc*=\"開啟\"||desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"设置\"||desc*=\"允许\")&&(desc*=\"通知\"||desc*=\"推送\"))||desc=\"是\"||desc=\"好\"||desc=\"启用\"||desc=\"确认\"||desc=\"确定\"||desc=\"同意\"||desc=\"开启\"||desc=\"设置\"||desc=\"允许\"||desc=\"好的\"||((desc*=\"去\"||desc*=\"立即\"||desc*=\"立刻\"||desc*=\"马上\"||desc*=\"前往\"||desc*=\"现在\")&&(desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"设置\"||desc*=\"授权\"))||desc=\"尝试一下\"||desc=\"开启设置\"||desc=\"立即打开\"||desc~=\"Authorize\"||desc~=\"Let’s go\")&&desc.length<10]",
@@ -1136,7 +1137,7 @@
           ]
         },
         {
-          "key": 1001098,
+          "key": 1001101,
           "matches": [
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(text*=\"将使用\"||text*=\"可能错过\"||text*=\"是否允许\"||text*=\"申请\"||text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"打开\"||text*=\"获取\"||text*=\"获得\"||text*=\"订阅\"||text*=\"接收\"||text~=\"(?is).*Turn on.*\"||text~=\"(?is).*Enable.*\")&&(text*=\"通知\"||text*=\"推送\"||text*=\"消息\"||text~=\"(?is).*notification.*\")&&(text!*=\"定位\"&&text!*=\"位置\"&&!(text~=\"(?is).*location.*\")&&(text!*=\"权限\"||text*=\"通知权限\"||text*=\"通知栏权限\")&&text!*=\"成功\"&&text!*=\"失败\"&&(text!*=\"已\"||text*=\"已知\"))]",
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((text*=\"打开\"||text*=\"開啟\"||text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"设置\"||text*=\"允许\")&&(text*=\"通知\"||text*=\"推送\"))||text=\"是\"||text=\"好\"||text=\"启用\"||text=\"确认\"||text=\"确定\"||text=\"同意\"||text=\"开启\"||text=\"设置\"||text=\"允许\"||text=\"好的\"||((text*=\"去\"||text*=\"立即\"||text*=\"立刻\"||text*=\"马上\"||text*=\"前往\"||text*=\"现在\")&&(text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"设置\"||text*=\"授权\"))||text=\"尝试一下\"||text=\"开启设置\"||text=\"立即打开\"||text~=\"Authorize\"||text~=\"Let’s go\")&&text.length<10]",
@@ -1144,7 +1145,7 @@
           ]
         },
         {
-          "key": 1001099,
+          "key": 1001102,
           "matches": [
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(desc*=\"将使用\"||desc*=\"可能错过\"||desc*=\"是否允许\"||desc*=\"申请\"||desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"打开\"||desc*=\"获取\"||desc*=\"获得\"||desc*=\"订阅\"||desc*=\"接收\"||desc~=\"(?is).*Turn on.*\"||desc~=\"(?is).*Enable.*\")&&(desc*=\"通知\"||desc*=\"推送\"||desc*=\"消息\"||desc~=\"(?is).*notification.*\")&&(desc!*=\"定位\"&&desc!*=\"位置\"&&!(desc~=\"(?is).*location.*\")&&(desc!*=\"权限\"||desc*=\"通知权限\"||desc*=\"通知栏权限\")&&desc!*=\"成功\"&&desc!*=\"失败\"&&(desc!*=\"已\"||desc*=\"已知\"))]",
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((desc*=\"打开\"||desc*=\"開啟\"||desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"设置\"||desc*=\"允许\")&&(desc*=\"通知\"||desc*=\"推送\"))||desc=\"是\"||desc=\"好\"||desc=\"启用\"||desc=\"确认\"||desc=\"确定\"||desc=\"同意\"||desc=\"开启\"||desc=\"设置\"||desc=\"允许\"||desc=\"好的\"||((desc*=\"去\"||desc*=\"立即\"||desc*=\"立刻\"||desc*=\"马上\"||desc*=\"前往\"||desc*=\"现在\")&&(desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"设置\"||desc*=\"授权\"))||desc=\"尝试一下\"||desc=\"开启设置\"||desc=\"立即打开\"||desc~=\"Authorize\"||desc~=\"Let’s go\")&&desc.length<10]",
@@ -1197,10 +1198,10 @@
       "matchTime": 10000,
       "forcedTime": 10000,
       "resetMatch": "activity",
-      "actionCdKey": 1001100,
+      "actionCdKey": 1001103,
       "rules": [
         {
-          "key": 1001100,
+          "key": 1001103,
           "matches": [
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(text*=\"将使用\"||text*=\"是否允许\"||text*=\"申请\"||text*=\"需要\"||text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"打开\"||text*=\"获取\"||text*=\"授权\"||text*=\"Allow\")&&(text*=\"权限\"||text~=\"(?is).*Permissions.*\"||((text*=\"剪切板\"||text*=\"剪贴板\"||text*=\"粘贴\")&&(text*=\"内容\"||text*=\"信息\"))||(text*=\"通讯录\")||(text*=\"蓝牙\")||(text*=\"悬浮窗\"))&&(text!*=\"定位\"&&text!*=\"位置\"&&!(text~=\"(?is).*location.*\")&&text!*=\"通知\"&&text!*=\"成功\"&&text!*=\"失败\"&&(text!*=\"已\"||text*=\"已知\"))]",
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((text*=\"打开\"||text*=\"開啟\"||text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"设置\"||text*=\"允许\")&&(text*=\"定位\"))||text=\"是\"||text=\"好\"||text=\"启用\"||text=\"确认\"||text=\"确定\"||text=\"同意\"||text=\"开启\"||text=\"设置\"||text=\"允许\"||text=\"好的\"||((text*=\"去\"||text*=\"立即\"||text*=\"立刻\"||text*=\"马上\"||text*=\"前往\"||text*=\"现在\")&&(text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"设置\"||text*=\"授权\"))||text=\"尝试一下\"||text=\"开启设置\"||text=\"立即打开\"||text=\"发现好友\"||text~=\"Authorize\"||text~=\"Let’s go\")&&text.length<6]",
@@ -1208,7 +1209,7 @@
           ]
         },
         {
-          "key": 1001101,
+          "key": 1001104,
           "matches": [
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(desc*=\"将使用\"||desc*=\"是否允许\"||desc*=\"申请\"||desc*=\"需要\"||desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"打开\"||desc*=\"获取\"||desc*=\"授权\"||desc*=\"Allow\")&&(desc*=\"权限\"||desc~=\"(?is).*Permissions.*\"||((desc*=\"剪切板\"||desc*=\"剪贴板\"||desc*=\"粘贴\")&&(desc*=\"内容\"||desc*=\"信息\"))||(desc*=\"通讯录\")||(desc*=\"蓝牙\")||(desc*=\"悬浮窗\"))&&(desc!*=\"定位\"&&desc!*=\"位置\"&&!(desc~=\"(?is).*location.*\")&&desc!*=\"通知\"&&desc!*=\"成功\"&&desc!*=\"失败\"&&(desc!*=\"已\"||desc*=\"已知\"))]",
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((desc*=\"打开\"||desc*=\"開啟\"||desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"设置\"||desc*=\"允许\")&&(desc*=\"定位\"))||desc=\"是\"||desc=\"好\"||desc=\"启用\"||desc=\"确认\"||desc=\"确定\"||desc=\"同意\"||desc=\"开启\"||desc=\"设置\"||desc=\"允许\"||desc=\"好的\"||((desc*=\"去\"||desc*=\"立即\"||desc*=\"立刻\"||desc*=\"马上\"||desc*=\"前往\"||desc*=\"现在\")&&(desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"设置\"||desc*=\"授权\"))||desc=\"尝试一下\"||desc=\"开启设置\"||desc=\"立即打开\"||desc=\"发现好友\"||desc~=\"Authorize\"||desc~=\"Let’s go\")&&desc.length<6]",
@@ -1216,7 +1217,7 @@
           ]
         },
         {
-          "key": 1001102,
+          "key": 1001105,
           "matches": [
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(text*=\"将使用\"||text*=\"是否允许\"||text*=\"申请\"||text*=\"需要\"||text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"打开\"||text*=\"获取\"||text*=\"授权\"||text*=\"Allow\")&&(text*=\"权限\"||text~=\"(?is).*Permissions.*\"||((text*=\"剪切板\"||text*=\"剪贴板\"||text*=\"粘贴\")&&(text*=\"内容\"||text*=\"信息\"))||(text*=\"通讯录\")||(text*=\"蓝牙\")||(text*=\"悬浮窗\"))&&(text!*=\"定位\"&&text!*=\"位置\"&&!(text~=\"(?is).*location.*\")&&text!*=\"通知\"&&text!*=\"成功\"&&text!*=\"失败\"&&(text!*=\"已\"||text*=\"已知\"))]",
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((text*=\"打开\"||text*=\"開啟\"||text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"设置\"||text*=\"允许\")&&(text*=\"定位\"))||text=\"是\"||text=\"好\"||text=\"启用\"||text=\"确认\"||text=\"确定\"||text=\"同意\"||text=\"开启\"||text=\"设置\"||text=\"允许\"||text=\"好的\"||((text*=\"去\"||text*=\"立即\"||text*=\"立刻\"||text*=\"马上\"||text*=\"前往\"||text*=\"现在\")&&(text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"设置\"||text*=\"授权\"))||text=\"尝试一下\"||text=\"开启设置\"||text=\"立即打开\"||text=\"发现好友\"||text~=\"Authorize\"||text~=\"Let’s go\")&&text.length<6]",
@@ -1224,7 +1225,7 @@
           ]
         },
         {
-          "key": 1001103,
+          "key": 1001106,
           "matches": [
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(desc*=\"将使用\"||desc*=\"是否允许\"||desc*=\"申请\"||desc*=\"需要\"||desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"打开\"||desc*=\"获取\"||desc*=\"授权\"||desc*=\"Allow\")&&(desc*=\"权限\"||desc~=\"(?is).*Permissions.*\"||((desc*=\"剪切板\"||desc*=\"剪贴板\"||desc*=\"粘贴\")&&(desc*=\"内容\"||desc*=\"信息\"))||(desc*=\"通讯录\")||(desc*=\"蓝牙\")||(desc*=\"悬浮窗\"))&&(desc!*=\"定位\"&&desc!*=\"位置\"&&!(desc~=\"(?is).*location.*\")&&desc!*=\"通知\"&&desc!*=\"成功\"&&desc!*=\"失败\"&&(desc!*=\"已\"||desc*=\"已知\"))]",
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((desc*=\"打开\"||desc*=\"開啟\"||desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"设置\"||desc*=\"允许\")&&(desc*=\"定位\"))||desc=\"是\"||desc=\"好\"||desc=\"启用\"||desc=\"确认\"||desc=\"确定\"||desc=\"同意\"||desc=\"开启\"||desc=\"设置\"||desc=\"允许\"||desc=\"好的\"||((desc*=\"去\"||desc*=\"立即\"||desc*=\"立刻\"||desc*=\"马上\"||desc*=\"前往\"||desc*=\"现在\")&&(desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"设置\"||desc*=\"授权\"))||desc=\"尝试一下\"||desc=\"开启设置\"||desc=\"立即打开\"||desc=\"发现好友\"||desc~=\"Authorize\"||desc~=\"Let’s go\")&&desc.length<6]",
@@ -1277,10 +1278,10 @@
       "matchTime": 10000,
       "forcedTime": 10000,
       "resetMatch": "activity",
-      "actionCdKey": 1001104,
+      "actionCdKey": 1001107,
       "rules": [
         {
-          "key": 1001104,
+          "key": 1001107,
           "matches": [
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(text*=\"将使用\"||text*=\"是否允许\"||text*=\"访问\"||text*=\"申请\"||text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"打开\"||text*=\"获取\"||text*=\"请求\")&&(text*=\"定位\"||text*=\"位置\"||text~=\"(?is).*location.*\")&&(text!*=\"通知\"&&text!*=\"成功\"&&text!*=\"失败\"&&(text!*=\"已\"||text*=\"已知\"))]",
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((text*=\"打开\"||text*=\"開啟\"||text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"设置\"||text*=\"允许\")&&(text*=\"定位\"))||text=\"是\"||text=\"好\"||text=\"启用\"||text=\"确认\"||text=\"确定\"||text=\"同意\"||text=\"开启\"||text=\"设置\"||text=\"允许\"||text=\"好的\"||((text*=\"去\"||text*=\"立即\"||text*=\"立刻\"||text*=\"马上\"||text*=\"前往\"||text*=\"现在\")&&(text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"设置\"||text*=\"授权\"))||text=\"尝试一下\"||text=\"开启设置\"||text=\"立即打开\"||text~=\"Authorize\"||text~=\"Let’s go\")&&text.length<6]",
@@ -1288,7 +1289,7 @@
           ]
         },
         {
-          "key": 1001105,
+          "key": 1001108,
           "matches": [
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(desc*=\"将使用\"||desc*=\"是否允许\"||desc*=\"访问\"||desc*=\"申请\"||desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"打开\"||desc*=\"获取\"||desc*=\"请求\")&&(desc*=\"定位\"||desc*=\"位置\"||desc~=\"(?is).*location.*\")&&(desc!*=\"通知\"&&desc!*=\"成功\"&&desc!*=\"失败\"&&(desc!*=\"已\"||desc*=\"已知\"))]",
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((desc*=\"打开\"||desc*=\"開啟\"||desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"设置\"||desc*=\"允许\")&&(desc*=\"定位\"))||desc=\"是\"||desc=\"好\"||desc=\"启用\"||desc=\"确认\"||desc=\"确定\"||desc=\"同意\"||desc=\"开启\"||desc=\"设置\"||desc=\"允许\"||desc=\"好的\"||((desc*=\"去\"||desc*=\"立即\"||desc*=\"立刻\"||desc*=\"马上\"||desc*=\"前往\"||desc*=\"现在\")&&(desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"设置\"||desc*=\"授权\"))||desc=\"尝试一下\"||desc=\"开启设置\"||desc=\"立即打开\"||desc~=\"Authorize\"||desc~=\"Let’s go\")&&desc.length<6]",
@@ -1296,7 +1297,7 @@
           ]
         },
         {
-          "key": 1001106,
+          "key": 1001109,
           "matches": [
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(text*=\"将使用\"||text*=\"是否允许\"||text*=\"访问\"||text*=\"申请\"||text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"打开\"||text*=\"获取\"||text*=\"请求\")&&(text*=\"定位\"||text*=\"位置\"||text~=\"(?is).*location.*\")&&(text!*=\"通知\"&&text!*=\"成功\"&&text!*=\"失败\"&&(text!*=\"已\"||text*=\"已知\"))]",
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((text*=\"打开\"||text*=\"開啟\"||text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"设置\"||text*=\"允许\")&&(text*=\"定位\"))||text=\"是\"||text=\"好\"||text=\"启用\"||text=\"确认\"||text=\"确定\"||text=\"同意\"||text=\"开启\"||text=\"设置\"||text=\"允许\"||text=\"好的\"||((text*=\"去\"||text*=\"立即\"||text*=\"立刻\"||text*=\"马上\"||text*=\"前往\"||text*=\"现在\")&&(text*=\"开启\"||text*=\"啟用\"||text=\"開啟\"||text*=\"设置\"||text*=\"授权\"))||text=\"尝试一下\"||text=\"开启设置\"||text=\"立即打开\"||text~=\"Authorize\"||text~=\"Let’s go\")&&text.length<6]",
@@ -1304,7 +1305,7 @@
           ]
         },
         {
-          "key": 1001107,
+          "key": 1001110,
           "matches": [
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(desc*=\"将使用\"||desc*=\"是否允许\"||desc*=\"访问\"||desc*=\"申请\"||desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"打开\"||desc*=\"获取\"||desc*=\"请求\")&&(desc*=\"定位\"||desc*=\"位置\"||desc~=\"(?is).*location.*\")&&(desc!*=\"通知\"&&desc!*=\"成功\"&&desc!*=\"失败\"&&(desc!*=\"已\"||desc*=\"已知\"))]",
             "[name!$=\".CheckBox\"][name!$=\".EditText\"][name!$=\".ProgressBar\"][childCount=0][visibleToUser=true][height>0&&width>0&&width<500&&height<300][top>0&&left>0][(((desc*=\"打开\"||desc*=\"開啟\"||desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"设置\"||desc*=\"允许\")&&(desc*=\"定位\"))||desc=\"是\"||desc=\"好\"||desc=\"启用\"||desc=\"确认\"||desc=\"确定\"||desc=\"同意\"||desc=\"开启\"||desc=\"设置\"||desc=\"允许\"||desc=\"好的\"||((desc*=\"去\"||desc*=\"立即\"||desc*=\"立刻\"||desc*=\"马上\"||desc*=\"前往\"||desc*=\"现在\")&&(desc*=\"开启\"||desc*=\"啟用\"||desc=\"開啟\"||desc*=\"设置\"||desc*=\"授权\"))||desc=\"尝试一下\"||desc=\"开启设置\"||desc=\"立即打开\"||desc~=\"Authorize\"||desc~=\"Let’s go\")&&desc.length<6]",
@@ -17847,6 +17848,40 @@
         },
         {
           "key": 21,
+          "name": "评价提示-评论区满意度询问",
+          "desc": "这篇笔记下评论区满意度？-> x掉",
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": "com.xingin.matrix.notedetail.NoteDetailActivity",
+              "matches": "ImageView[vid=null][text=null][desc=null] < @[clickable=true][width<55 && height<55] - * >2 [childCount=5] - TextView[text$=\"评论区满意吗？\"]",
+              "snapshotUrls": "https://i.gkd.li/i/36310228",
+              "exampleUrls": "https://e.gkd.li/b7c9d1e0-d889-42d8-9365-625c5a5ef08d",
+              "key": 1000767
+            }
+          ]
+        },
+        {
+          "key": 22,
+          "name": "功能类-自动展开系统折叠评论",
+          "desc": "展开疑似广告、不友好、无意义内容",
+          "actionMaximum": 2,
+          "rules": [
+            {
+              "fastQuery": true,
+              "activityIds": [
+                "com.xingin.matrix.notedetail.NoteDetailActivity",
+                "com.xingin.matrix.detail.activity.DetailFeedActivity"
+              ],
+              "matches": "@ViewGroup[clickable=true][childCount=3] > ImageView[vid=\"foldIconView\"] + [vid=\"foldTitleTV\"] + [vid=\"foldDescTV\"]",
+              "snapshotUrls": "https://i.gkd.li/i/36310228",
+              "exampleUrls": "https://e.gkd.li/b7c9d1e0-d889-42d8-9365-625c5a5ef08d",
+              "key": 1000768
+            }
+          ]
+        },
+        {
+          "key": 23,
           "name": "全屏广告-通知权限弹窗",
           "fastQuery": true,
           "actionMaximum": 1,
@@ -17866,26 +17901,26 @@
                 "https://i.gkd.li/import/13256145",
                 "https://i.gkd.li/import/13255627"
               ],
-              "key": 1000767
+              "key": 1000769
             },
             {
               "matches": "@ImageView <2 FrameLayout - [text^=\"打开通知\"]",
               "snapshotUrls": "https://i.gkd.li/import/13250418",
-              "key": 1000768
+              "key": 1000770
             }
           ],
           "enable": false
         },
         {
           "enable": false,
-          "key": 22,
+          "key": 24,
           "name": "局部广告-信息流广告",
           "desc": "长按【赞助】/【广告】标识的卡片-点【不感兴趣】",
           "fastQuery": true,
           "activityIds": "com.xingin.xhs.index.v2.IndexActivityV2",
           "rules": [
             {
-              "key": 1000769,
+              "key": 1000771,
               "action": "longClick",
               "name": "长按【赞助】/【广告】卡片",
               "matches": "@FrameLayout[clickable=true] > LinearLayout TextView[text=\"赞助\"||text=\"广告\"]",
@@ -17899,12 +17934,12 @@
               "name": "点【不感兴趣】",
               "matches": "RecyclerView > @LinearLayout > TextView[text=\"不喜欢该内容\"]",
               "snapshotUrls": "https://i.gkd.li/import/13455500",
-              "key": 1000770
+              "key": 1000772
             }
           ]
         },
         {
-          "key": 23,
+          "key": 25,
           "name": "局部广告-关闭首页信息流中推荐博主",
           "rules": [
             {
@@ -17912,17 +17947,17 @@
               "activityIds": "com.xingin.xhs.index.v2.IndexActivityV2",
               "matches": "[vid=\"recommend_close\"][clickable=true][visibleToUser=true]",
               "snapshotUrls": "https://i.gkd.li/i/25245325",
-              "key": 1000771
+              "key": 1000773
             }
           ]
         },
         {
-          "key": 24,
+          "key": 26,
           "name": "局部广告-直播间各种卡片",
           "activityIds": "com.xingin.alpha.audience.v2.AlphaAudienceActivityV2",
           "rules": [
             {
-              "key": 1000772,
+              "key": 1000774,
               "fastQuery": true,
               "matches": "@ViewGroup[clickable=true][visibleToUser=true] - ViewGroup <<n [vid=\"canvasLayout\"]",
               "snapshotUrls": "https://i.gkd.li/i/25245250"
@@ -17930,7 +17965,7 @@
           ]
         },
         {
-          "key": 25,
+          "key": 27,
           "name": "评价提示",
           "fastQuery": true,
           "matchTime": 10000,
@@ -17942,12 +17977,12 @@
               "activityIds": "com.xingin.lurker.appscore.ui.AppScoreDialogActivity",
               "matches": "[text^=\"您对小红书的评分如何\"][visibleToUser=true]",
               "snapshotUrls": "https://i.gkd.li/i/15281458",
-              "key": 1000773
+              "key": 1000775
             }
           ]
         },
         {
-          "key": 26,
+          "key": 28,
           "name": "更新弹窗",
           "quickFind": true,
           "actionMaximum": 1,
@@ -17955,15 +17990,15 @@
           "resetMatch": "app",
           "rules": [
             {
-              "key": 1000774,
+              "key": 1000776,
               "matches": "@ImageView[clickable=true] <2 FrameLayout +3 FrameLayout > Button[text=\"立即安装\"]",
               "snapshotUrls": "https://i.gkd.li/import/13246890"
             },
             {
-              "actionMaximumKey": 1000774,
+              "actionMaximumKey": 1000776,
               "matches": "@ImageView[clickable=true] <2 FrameLayout +3 FrameLayout > Button[text=\"立即参与内测\"]",
               "snapshotUrls": "https://i.gkd.li/import/13741680",
-              "key": 1000775
+              "key": 1000777
             }
           ],
           "enable": false
@@ -17988,7 +18023,7 @@
               "matches": "[text*=\"跳过\"][text.length<10][width<500 && height<300][visibleToUser=true]",
               "snapshotUrls": "https://i.gkd.li/i/25691473",
               "excludeSnapshotUrls": "https://i.gkd.li/i/25691480",
-              "key": 1000776
+              "key": 1000778
             }
           ],
           "order": -10
@@ -18001,7 +18036,7 @@
           "resetMatch": "app",
           "rules": [
             {
-              "key": 1000777,
+              "key": 1000779,
               "activityIds": [
                 ".ui.activity.HomeActivity",
                 ".ui.activity.MainFrameActivity"
@@ -18020,7 +18055,7 @@
           "name": "全屏广告-弹窗广告",
           "rules": [
             {
-              "key": 1000778,
+              "key": 1000780,
               "fastQuery": true,
               "action": "back",
               "activityIds": [
@@ -18051,14 +18086,14 @@
               ]
             },
             {
-              "key": 1000779,
+              "key": 1000781,
               "fastQuery": true,
               "activityIds": ".ui.activity.HomeActivity",
               "matches": "@ViewGroup[clickable=true] - ViewGroup[childCount=3] >2 [text=\"其他\"]",
               "snapshotUrls": "https://i.gkd.li/i/15103543"
             },
             {
-              "key": 1000780,
+              "key": 1000782,
               "fastQuery": true,
               "activityIds": ".activity.NewPageMaskActivity",
               "matches": [
@@ -18071,7 +18106,7 @@
               ]
             },
             {
-              "key": 1000781,
+              "key": 1000783,
               "activityIds": [
                 ".ui.activity.HomeActivity",
                 ".ui.activity.MainFrameActivity"
@@ -18086,7 +18121,7 @@
               ]
             },
             {
-              "key": 1000782,
+              "key": 1000784,
               "matchTime": 10000,
               "actionMaximum": 1,
               "resetMatch": "app",
@@ -18096,7 +18131,7 @@
               "snapshotUrls": "https://i.gkd.li/i/17773799"
             },
             {
-              "key": 1000783,
+              "key": 1000785,
               "matchTime": 10000,
               "actionMaximum": 1,
               "resetMatch": "app",
@@ -18106,7 +18141,7 @@
               "snapshotUrls": "https://i.gkd.li/i/18375615"
             },
             {
-              "key": 1000784,
+              "key": 1000786,
               "activityIds": ".activity.NewPageActivity",
               "matches": "[desc=\"关闭按钮\"]",
               "action": "clickCenter",
@@ -18116,7 +18151,7 @@
               ]
             },
             {
-              "key": 1000785,
+              "key": 1000787,
               "fastQuery": true,
               "activityIds": ".ui.activity.HomeActivity",
               "matches": "@ViewGroup[width<86 && height<86][clickable=true][focusable=true][clickable=true] + ViewGroup [text=\"元\"]",
@@ -18131,24 +18166,24 @@
           "activityIds": ".ui.activity.HomeActivity",
           "rules": [
             {
-              "key": 1000786,
+              "key": 1000788,
               "matches": "@TextView[id=null][clickable=true] + Image[id=null][text=\"webp\"]",
               "exampleUrls": "https://e.gkd.li/20f77125-b223-4d65-b61e-826871e0032b",
               "snapshotUrls": "https://i.gkd.li/i/12642058"
             },
             {
-              "key": 1000787,
+              "key": 1000789,
               "matches": "[id=\"unactive_watch_video_pendant\"] > TextView[clickable=true][text=\"\"][childCount=0]",
               "snapshotUrls": "https://i.gkd.li/i/12642058"
             },
             {
-              "key": 1000788,
+              "key": 1000790,
               "matches": "RelativeLayout[childCount=2] > RelativeLayout[vid=\"pdd\"] + @FrameLayout[childCount=1][clickable=true][visibleToUser=true][text=null][vid=\"pdd\"] > ImageView[childCount=0][visibleToUser=true]",
               "exampleUrls": "https://e.gkd.li/0f850878-2b6a-46c7-86aa-28329df0993c",
               "snapshotUrls": "https://i.gkd.li/i/15140800"
             },
             {
-              "key": 1000789,
+              "key": 1000791,
               "name": "多多视频金币提示",
               "matches": "[text^=\"看5分钟视频\"] -2 Image",
               "snapshotUrls": "https://i.gkd.li/i/25088623"
@@ -18175,13 +18210,14 @@
                 "https://e.gkd.li/f81a45e4-09b4-498f-be72-ca84cdd0db83",
                 "https://e.gkd.li/2fca1602-25f2-4ca4-b3cf-9a6fa33396af"
               ],
-              "key": 1000790
+              "key": 1000792
             }
           ]
         },
         {
           "key": 5,
           "name": "功能类-多多视频每日自动签到",
+          "desc": "①点击[领取今日现金] ②点击[明日再来领]",
           "fastQuery": true,
           "matchTime": 10000,
           "actionMaximum": 1,
@@ -18192,23 +18228,28 @@
           ],
           "rules": [
             {
-              "key": 1000791,
-              "name": "①自动签到",
+              "key": 1000793,
+              "name": "①点击[领取今日现金]",
               "matches": "@[clickable=true] >(1,2) [text=\"领取今日现金\"][visibleToUser=true]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/13201422",
                 "https://i.gkd.li/i/13372677",
                 "https://i.gkd.li/i/35172532"
-              ]
+              ],
+              "exampleUrls": "https://e.gkd.li/eca9b6c7-2bde-4169-b647-0ec0993b2944"
             },
             {
+              "key": 1000794,
               "preKeys": [
-                1000791
+                1000793
               ],
-              "key": 1000792,
-              "name": "②签到后关闭弹窗",
-              "matches": "@[clickable=true] >(1,2) [text=\"明日继续来领\"][visibleToUser=true]",
-              "snapshotUrls": "https://i.gkd.li/i/13205634"
+              "name": "②点击[明日再来领]",
+              "matches": "@[clickable=true] >(1,2) [text=\"明日继续来领\" || text^=\"明日再来领\"][visibleToUser=true]",
+              "snapshotUrls": [
+                "https://i.gkd.li/i/13205634",
+                "https://i.gkd.li/i/36318862"
+              ],
+              "exampleUrls": "https://e.gkd.li/09494c02-cc8c-469b-83be-35d12fb64d33"
             }
           ]
         },
@@ -18218,7 +18259,7 @@
           "desc": "刷视频刷到 广告/直播 时自动[上滑]",
           "rules": [
             {
-              "key": 1000793,
+              "key": 1000795,
               "fastQuery": true,
               "activityIds": [
                 ".ui.activity.HomeActivity",
@@ -18257,7 +18298,7 @@
                 "https://i.gkd.li/i/13925378",
                 "https://i.gkd.li/i/13925380"
               ],
-              "key": 1000794
+              "key": 1000796
             }
           ]
         },
@@ -18268,7 +18309,7 @@
           "fastQuery": true,
           "rules": [
             {
-              "key": 1000795,
+              "key": 1000797,
               "activityIds": [
                 ".activity.NewPageMaskActivity",
                 ".ui.activity.HomeActivity"
@@ -18286,7 +18327,7 @@
             },
             {
               "preKeys": [
-                1000795
+                1000797
               ],
               "name": "二级全屏推荐",
               "matchTime": 10000,
@@ -18294,7 +18335,7 @@
               "matches": "@LinearLayout[clickable=true][width<105 && height<99] + * > [text$=\"下单成功\"][visibleToUser=true]",
               "snapshotUrls": "https://i.gkd.li/i/28313219",
               "exampleUrls": "https://e.gkd.li/a6d0caff-1785-4ff2-b2fb-e7bffa13502f",
-              "key": 1000796
+              "key": 1000798
             }
           ]
         },
@@ -18310,7 +18351,7 @@
               "activityIds": ".ui.activity.HomeActivity",
               "matches": "[text=\"青少年模式\"] < FrameLayout +5 ViewGroup [text=\"我知道了\"]",
               "snapshotUrls": "https://i.gkd.li/i/13809053",
-              "key": 1000797
+              "key": 1000799
             }
           ]
         },
@@ -18321,7 +18362,7 @@
           "resetMatch": "app",
           "rules": [
             {
-              "key": 1000798,
+              "key": 1000800,
               "activityIds": ".ui.activity.HomeActivity",
               "matches": "FrameLayout > ViewGroup[vid=\"pdd\"] > ViewGroup > ViewGroup[childCount<3] > ViewGroup[childCount=3 || childCount=2] >(1,2) ImageView[clickable=true][visibleToUser=true]",
               "snapshotUrls": [
@@ -18331,7 +18372,7 @@
               ]
             },
             {
-              "key": 1000799,
+              "key": 1000801,
               "fastQuery": true,
               "action": "back",
               "activityIds": [
@@ -18365,7 +18406,7 @@
               ],
               "exampleUrls": "https://e.gkd.li/816070f2-035d-4702-87e3-441cca8b5430",
               "snapshotUrls": "https://i.gkd.li/i/14964851",
-              "key": 1000800
+              "key": 1000802
             }
           ]
         },
@@ -18382,7 +18423,7 @@
               ],
               "exampleUrls": "https://e.gkd.li/4197b363-3492-4f87-a9dd-109da67bb3bf",
               "snapshotUrls": "https://i.gkd.li/i/17450614",
-              "key": 1000801
+              "key": 1000803
             }
           ]
         },
@@ -18396,7 +18437,7 @@
               "activityIds": ".activity.NewPageActivity",
               "matches": "[text=\"搜索图片同款商品\"][visibleToUser=true]",
               "snapshotUrls": "https://i.gkd.li/i/19340768",
-              "key": 1000802
+              "key": 1000804
             }
           ]
         },
@@ -18409,7 +18450,7 @@
           "activityIds": ".activity.NewPageActivity",
           "rules": [
             {
-              "key": 1000803,
+              "key": 1000805,
               "name": "点击已确诊的疾病",
               "actionMaximum": 1,
               "matches": "@TextView[index=0] <<2 View - [text=\"选择已确诊的疾病\"] <n [id=\"main\"] < WebView[text!=null] <<3 FrameLayout <2 ViewGroup -2 FrameLayout >3 [text=\"购买处方药需填写用药信息\"]",
@@ -18417,10 +18458,10 @@
               "exampleUrls": "https://e.gkd.li/f92b5d13-da8a-4eb2-b981-66bdc12b9c1c"
             },
             {
-              "key": 1000804,
+              "key": 1000806,
               "name": "点击提交并开药",
               "preKeys": [
-                1000803
+                1000805
               ],
               "actionCd": 800,
               "matches": "@Button[text=\"提交并开药\"][clickable=true][visibleToUser=true] <n [id=\"main\"] < WebView[text!=null] <<3 FrameLayout <2 ViewGroup -2 FrameLayout >3 [text=\"购买处方药需填写用药信息\"]",
@@ -18428,10 +18469,10 @@
               "snapshotUrls": "https://i.gkd.li/i/25639924"
             },
             {
-              "key": 1000805,
+              "key": 1000807,
               "name": "点击无需补充，立即开方",
               "preKeys": [
-                1000804
+                1000806
               ],
               "matchDelay": 2600,
               "matches": "@[clickable=true] >2 [text=\"无需补充，立即开方\"][visibleToUser=true]",
@@ -18441,13 +18482,13 @@
             {
               "name": "点击立即支付",
               "preKeys": [
-                1000805
+                1000807
               ],
               "matchDelay": 3000,
               "matches": "@[clickable=true] >2 [text=\"立即支付\"][visibleToUser=true]",
               "snapshotUrls": "https://i.gkd.li/i/25640017",
               "exampleUrls": "https://e.gkd.li/31396caf-8a11-484e-9ece-c273a05939ab",
-              "key": 1000806
+              "key": 1000808
             }
           ]
         },
@@ -18458,7 +18499,7 @@
           "activityIds": ".activity.NewPageActivity",
           "rules": [
             {
-              "key": 1000807,
+              "key": 1000809,
               "name": "通用[展开]_fastQ",
               "fastQuery": true,
               "action": "clickCenter",
@@ -18472,7 +18513,7 @@
               ]
             },
             {
-              "key": 1000808,
+              "key": 1000810,
               "name": "[查看更多订单信息]",
               "matches": "Button[text=\"查看更多订单信息\"]",
               "action": "clickCenter",
@@ -18480,14 +18521,14 @@
               "exampleUrls": "https://e.gkd.li/fb06904f-b996-49a8-8db3-3e44059d704d"
             },
             {
-              "key": 1000809,
+              "key": 1000811,
               "name": "订单页",
               "action": "clickCenter",
               "matches": "@[text=\"展开\"] <<3 View <n [id=\"main\"] <<2 WebView[text!=null] <<3 FrameLayout <2 ViewGroup -2 FrameLayout >3 [text=\"交易成功\"]",
               "snapshotUrls": "https://i.gkd.li/i/27208567"
             },
             {
-              "key": 1000810,
+              "key": 1000812,
               "name": "商品评论",
               "fastQuery": true,
               "activityIds": ".activity.NewPageActivity",
@@ -18508,7 +18549,7 @@
               "matches": "[text^=\"发表时间\"] +2 [text=\"仅看当前规格的评价\"][visibleToUser=true]",
               "snapshotUrls": "https://i.gkd.li/i/27209280",
               "exampleUrls": "https://e.gkd.li/5e17d2de-bca9-4462-8276-7269b0ea5f49",
-              "key": 1000811
+              "key": 1000813
             }
           ]
         },
@@ -18524,7 +18565,7 @@
               "matches": "[desc=\"静音\"][visibleToUser=true] < @[vid=\"pdd\"][clickable=true] + [text^=\"@\"]",
               "snapshotUrls": "https://i.gkd.li/i/28312056",
               "exampleUrls": "https://e.gkd.li/d584e0b4-6cf5-47a0-859a-7699da89ec39",
-              "key": 1000812
+              "key": 1000814
             }
           ]
         },
@@ -18536,14 +18577,14 @@
           "actionMaximum": 1,
           "rules": [
             {
-              "key": 1000813,
+              "key": 1000815,
               "activityIds": ".activity.NewPageActivity",
               "matches": "@[desc=\"静音\"][clickable=true] <2 [childCount=3] < FrameLayout <2 ViewPager + [text^=\"1/\"][visibleToUser=true]",
               "snapshotUrls": "https://i.gkd.li/i/28312697",
               "exampleUrls": "https://e.gkd.li/9bd17b81-9afe-4e59-98d8-2024abf760e5"
             },
             {
-              "key": 1000814,
+              "key": 1000816,
               "activityIds": ".goods.gallery.GoodsDetailGalleryActivity",
               "matches": "LinearLayout[childCount=4] > @ImageView[clickable=true][width<66 && height<66][index=0] +2 SeekBar + [text^=\"00:\"]",
               "snapshotUrls": "https://i.gkd.li/i/28420002",
@@ -18566,7 +18607,7 @@
                 "https://i.gkd.li/i/29376724"
               ],
               "exampleUrls": "https://e.gkd.li/3f03d2c0-9c40-43fe-9568-9eee4471e806",
-              "key": 1000815
+              "key": 1000817
             }
           ]
         },
@@ -18581,7 +18622,7 @@
               "matches": "[text=\"登录成功，请绑定手机号\"] <<2 * <2 * -> @[text=\"跳过\"] <<2 [id=\"bindingPage\"] < [id=\"main\"] <<4 [vid=\"pdd\"] <2 ViewGroup <<2 [id=\"android:id/content\"]",
               "snapshotUrls": "https://i.gkd.li/i/29377418",
               "exampleUrls": "https://e.gkd.li/5951f8ab-00e5-4e0d-9777-56b24a5a2dd1",
-              "key": 1000816
+              "key": 1000818
             }
           ]
         },
@@ -18595,7 +18636,7 @@
               "matches": "[text$=\"允许拼多多访问你的相机\"][visibleToUser=true] < LinearLayout +2 LinearLayout > [text=\"取消\"][clickable=true]",
               "snapshotUrls": "https://i.gkd.li/i/29404575",
               "exampleUrls": "https://e.gkd.li/40505e06-9e36-45b8-a9fc-14a1ca25fea5",
-              "key": 1000817
+              "key": 1000819
             }
           ]
         },
@@ -18609,7 +18650,7 @@
               "matches": "[text^=\"此次评价未完成\"][visibleToUser=true] < [childCount=1] +2 LinearLayout[childCount=3] > [text=\"退出\"][clickable=true]",
               "snapshotUrls": "https://i.gkd.li/i/29405754",
               "exampleUrls": "https://e.gkd.li/1911b664-06cd-4594-8762-190bd4aa8eb1",
-              "key": 1000818
+              "key": 1000820
             }
           ]
         },
@@ -18624,7 +18665,7 @@
               "matches": "@[text=\"一键取消收藏以上商品\"][visibleToUser=true] < View[childCount=2] - View[childCount=5] <<(1,2) View[id=\"main\"] <<2 WebView[text=\"拼多多\"] <<3 FrameLayout[vid!=null] <2 ViewGroup <2 FrameLayout <<3 [id=\"android:id/content\"]",
               "snapshotUrls": "https://i.gkd.li/i/29681036",
               "exampleUrls": "https://e.gkd.li/d2a316ea-24f1-4b0b-9768-294835cbe2c7",
-              "key": 1000819
+              "key": 1000821
             }
           ]
         },
@@ -18644,7 +18685,7 @@
               ],
               "exampleUrls": "https://e.gkd.li/0a6edc27-5a14-4963-8f2c-47419f107bd1",
               "snapshotUrls": "https://i.gkd.li/i/30271889",
-              "key": 1000820
+              "key": 1000822
             }
           ]
         },
@@ -18658,7 +18699,7 @@
               "matches": "[id=null][text=\"立即加入抽福袋\"][visibleToUser=true]",
               "snapshotUrls": "https://i.gkd.li/i/30295232",
               "exampleUrls": "https://e.gkd.li/a057d535-db79-4faa-9c8f-69069dee91f6",
-              "key": 1000821
+              "key": 1000823
             }
           ]
         },
@@ -18673,7 +18714,7 @@
               "matches": "[desc^=\"清除\"][clickable=true] - [text=\"最近搜索\"] - [vid=\"icon\"] < RelativeLayout[childCount=3] + ViewGroup > [text=\"\"][clickable=true][visibleToUser=true]",
               "snapshotUrls": "https://i.gkd.li/i/34990299",
               "exampleUrls": "https://e.gkd.li/fbb6437e-63fe-4b6e-8685-8ec5b5d32353",
-              "key": 1000822
+              "key": 1000824
             }
           ]
         },
@@ -18688,13 +18729,13 @@
               "name": "左侧",
               "matches": "@TextView[id=null][clickable=true] + Image[text=\"webp\"][id=null]",
               "snapshotUrls": "https://i.gkd.li/import/12642058",
-              "key": 1000823
+              "key": 1000825
             },
             {
               "name": "右侧",
               "matches": "@TextView[id=null][clickable=true] + View > Image[text=\"webp\"]",
               "snapshotUrls": "https://i.gkd.li/import/12642058",
-              "key": 1000824
+              "key": 1000826
             }
           ],
           "enable": false
@@ -18709,25 +18750,25 @@
               "activityIds": "com.miui.home.launcher.Launcher",
               "matches": "ImageView - @ImageView < RelativeLayout[childCount=2] < FrameLayout < FrameLayout <2 FrameLayout[parent=null] ",
               "snapshotUrls": "https://i.gkd.li/import/12642015",
-              "key": 1000825
+              "key": 1000827
             },
             {
               "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
               "matches": "@ImageView < ViewGroup[clickable=true][visibleToUser=true] < ViewGroup + ViewGroup >n [text=\"开心收下\"]",
               "snapshotUrls": "https://i.gkd.li/import/13761182",
-              "key": 1000826
+              "key": 1000828
             },
             {
               "activityIds": "com.xunmeng.pinduoduo.activity.NewPageActivity",
               "matches": "[text=\"百亿补贴\"] > View > View > @View[clickable=true] +n [text^=\"立即领取\"]",
               "snapshotUrls": "https://i.gkd.li/import/13669963",
-              "key": 1000827
+              "key": 1000829
             },
             {
               "activityIds": "com.xunmeng.pinduoduo.activity.NewPageActivity",
               "matches": "View[childCount=1] > Button[text=\"关闭弹窗\"][id=null][clickable=true]",
               "snapshotUrls": "https://i.gkd.li/import/12642053",
-              "key": 1000828
+              "key": 1000830
             }
           ],
           "enable": false
@@ -18746,13 +18787,13 @@
                 "@Image[text=\"webp\"] < View <7 View <2 View < View + View[id=\"portal-main-content\"]"
               ],
               "snapshotUrls": "https://i.gkd.li/import/12642032",
-              "key": 1000829
+              "key": 1000831
             },
             {
               "name": "抽免单",
               "matches": "TextView[text=\"再拼一单，抽免单\"] -2 @Image[text=\"webp\"] < View < View + View[id=\"portal-main-content\"]",
               "snapshotUrls": "https://i.gkd.li/import/12642038",
-              "key": 1000830
+              "key": 1000832
             }
           ],
           "enable": false
@@ -18767,7 +18808,7 @@
             {
               "matches": "@ImageView[id=null][clickable=true] < ViewGroup + ViewGroup > ImageView + ViewGroup > ImageView +(2) FrameLayout > TextView[text=\"专属现金红包\"]",
               "snapshotUrls": "https://i.gkd.li/import/12642023",
-              "key": 1000831
+              "key": 1000833
             },
             {
               "matches": "@ImageView[clickable=true] < ViewGroup + ViewGroup >n [text=\"送你大额现金\"||text=\"现金\"]",
@@ -18775,7 +18816,7 @@
                 "https://i.gkd.li/import/13625441",
                 "https://i.gkd.li/import/14879427"
               ],
-              "key": 1000832
+              "key": 1000834
             }
           ],
           "enable": false
@@ -18790,13 +18831,13 @@
               "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
               "matches": "@[text=\"关闭弹窗\"][clickable=true] + [text$=\"下单成功\"]",
               "snapshotUrls": "https://i.gkd.li/import/13308175",
-              "key": 1000833
+              "key": 1000835
             },
             {
               "activityIds": "com.xunmeng.pinduoduo.activity.NewPageMaskActivity",
               "matches": "[id=\"com.xunmeng.pinduoduo:id/pdd\"] >7 [text=\"关闭弹窗\"]",
               "snapshotUrls": "https://i.gkd.li/import/13927594",
-              "key": 1000834
+              "key": 1000836
             }
           ],
           "enable": false
@@ -18811,12 +18852,12 @@
             {
               "matches": "@ImageView[id=null] < ViewGroup < ViewGroup +(2) ViewGroup >(n) [text^=\"每日签到\"]",
               "snapshotUrls": "https://i.gkd.li/import/12700615",
-              "key": 1000835
+              "key": 1000837
             },
             {
               "matches": "ViewGroup[childCount=5] > @ViewGroup[index=0][clickable=true] +3 ViewGroup >2 [text=\"分享现金红包至拼小圈\"]",
               "snapshotUrls": "https://i.gkd.li/import/13804657",
-              "key": 1000836
+              "key": 1000838
             }
           ],
           "enable": false
@@ -18831,7 +18872,7 @@
             {
               "matches": "@ImageView < ViewGroup < ViewGroup + ViewGroup >n TextView[text=\"去抢购\"]",
               "snapshotUrls": "https://i.gkd.li/import/15212017",
-              "key": 1000837
+              "key": 1000839
             }
           ],
           "enable": false
@@ -18849,7 +18890,7 @@
                 "@ImageView[desc=\"返回\"] <4 ViewGroup <<3 FrameLayout[id=\"android:id/content\"]"
               ],
               "snapshotUrls": "https://i.gkd.li/import/13446291",
-              "key": 1000838
+              "key": 1000840
             },
             {
               "matches": [
@@ -18857,7 +18898,7 @@
                 "@ImageView[desc=\"返回\"] <4 ViewGroup <<3 FrameLayout[id=\"android:id/content\"]"
               ],
               "snapshotUrls": "https://i.gkd.li/import/13791119",
-              "key": 1000839
+              "key": 1000841
             }
           ],
           "enable": false
@@ -18910,7 +18951,7 @@
               "38": "送",
               "39": "\"",
               "40": "]",
-              "key": 1000840
+              "key": 1000842
             }
           ],
           "snapshotUrls": [
@@ -18927,7 +18968,7 @@
           "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
           "rules": [
             {
-              "key": 1000841,
+              "key": 1000843,
               "matches": [
                 "TextView[text=\"正在直播\"]",
                 "@ImageView[desc=\"返回\"] <4 ViewGroup < * < * < [id=\"android:id/content\"]"
@@ -18935,7 +18976,7 @@
               "snapshotUrls": "https://i.gkd.li/i/13446291"
             },
             {
-              "key": 1000842,
+              "key": 1000844,
               "matches": [
                 "TextView[text=\"查看更多低价商品\"]",
                 "@ImageView[desc=\"返回\"] <4 ViewGroup < * < * < [id=\"android:id/content\"]"
@@ -18949,19 +18990,19 @@
           "name": "全屏广告-首页优惠弹窗",
           "rules": [
             {
-              "key": 1000843,
+              "key": 1000845,
               "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
               "matches": "FrameLayout > FrameLayout > RelativeLayout[childCount=2] > @ImageView[id!=null][clickable=true][visibleToUser=true] + ImageView",
               "snapshotUrls": "https://i.gkd.li/i/12642015"
             },
             {
-              "key": 1000844,
+              "key": 1000846,
               "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
               "matches": "View[id=null] > TextView + View > View +(4) View[clickable=true] > Image[id=null]",
               "snapshotUrls": "https://i.gkd.li/i/12642019"
             },
             {
-              "key": 1000845,
+              "key": 1000847,
               "action": "back",
               "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
               "matches": "[text=\"开心收下\"]",
@@ -18971,7 +19012,7 @@
               ]
             },
             {
-              "key": 1000846,
+              "key": 1000848,
               "fastQuery": true,
               "forcedTime": 3000,
               "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
@@ -18989,32 +19030,32 @@
           "name": "全屏广告-红包弹窗",
           "rules": [
             {
-              "key": 1000847,
+              "key": 1000849,
               "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
               "matches": "@ImageView[id=null][clickable=true] < ViewGroup + ViewGroup > ImageView + ViewGroup > ImageView +(2) FrameLayout > TextView[text=\"专属现金红包\"]",
               "snapshotUrls": "https://i.gkd.li/i/12642023"
             },
             {
-              "key": 1000848,
+              "key": 1000850,
               "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
               "fastQuery": true,
               "matches": "@ImageView[clickable=true] < ViewGroup + ViewGroup >n [text=\"送你大额现金\"]",
               "snapshotUrls": "https://i.gkd.li/i/13625441"
             },
             {
-              "key": 1000849,
+              "key": 1000851,
               "activityIds": "com.xunmeng.pinduoduo.activity.NewPageActivity",
               "matches": "[text=\"百亿补贴\"] > View > View > @View[clickable=true] +n [text^=\"立即领取\"]",
               "snapshotUrls": "https://i.gkd.li/i/13669963"
             },
             {
-              "key": 1000850,
+              "key": 1000852,
               "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
               "matches": "[id=\"com.xunmeng.pinduoduo:id/pdd\"] View[childCount=3][clickable=false] > Image[index=0]",
               "snapshotUrls": "https://i.gkd.li/i/13944160"
             },
             {
-              "key": 1000851,
+              "key": 1000853,
               "name": "刮奖弹窗",
               "fastQuery": true,
               "action": "back",
@@ -19031,14 +19072,14 @@
           "desc": "点击关闭",
           "rules": [
             {
-              "key": 1000852,
+              "key": 1000854,
               "activityIds": "com.xunmeng.pinduoduo.activity.NewPageActivity",
               "matches": "View[childCount=1] > Button[id=null][text=\"关闭弹窗\"][clickable=true]",
               "exampleUrls": "https://m.gkd.li/57941037/b6b638d0-9e99-4e4a-89ea-f2539a46cf56",
               "snapshotUrls": "https://i.gkd.li/i/12642053"
             },
             {
-              "key": 1000853,
+              "key": 1000855,
               "fastQuery": true,
               "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
               "matches": "@ViewGroup[clickable=true][visibleToUser=true] - * > [index=2] >2 [text=\"连领7天 今日可领\"]",
@@ -19059,7 +19100,7 @@
               "matches": "ImageView < ViewGroup < @ViewGroup[clickable=true] +2 * >7 [text=\"领取今日现金\"]",
               "exampleUrls": "https://m.gkd.li/57941037/29876836-b365-48c0-b129-4560ca193776",
               "snapshotUrls": "https://i.gkd.li/i/13804657",
-              "key": 1000854
+              "key": 1000856
             }
           ],
           "enable": false
@@ -19073,7 +19114,7 @@
           "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
           "rules": [
             {
-              "key": 1000855,
+              "key": 1000857,
               "name": "自动签到",
               "action": "clickCenter",
               "matches": "FrameLayout > TextView[text=\"领取今日现金\"]",
@@ -19083,9 +19124,9 @@
               ]
             },
             {
-              "key": 1000856,
+              "key": 1000858,
               "preKeys": [
-                1000855
+                1000857
               ],
               "name": "在签到后关闭弹窗",
               "action": "clickCenter",
@@ -19104,7 +19145,7 @@
               "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
               "matches": "[id=\"com.xunmeng.pinduoduo:id/pdd\"] ViewGroup[childCount=4] > ImageView[clickable=true][desc=null]",
               "snapshotUrls": "https://i.gkd.li/i/13944165",
-              "key": 1000857
+              "key": 1000859
             }
           ],
           "enable": false
@@ -19120,7 +19161,7 @@
                 "https://i.gkd.li/i/13972251",
                 "https://i.gkd.li/i/14341073"
               ],
-              "key": 1000858
+              "key": 1000860
             }
           ],
           "enable": false
@@ -19134,7 +19175,7 @@
               "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
               "matches": "[text=\"上滑看视频得现金\"] - [text=\"webp\"]",
               "snapshotUrls": "https://i.gkd.li/i/13809053",
-              "key": 1000859
+              "key": 1000861
             }
           ],
           "enable": false
@@ -19152,7 +19193,7 @@
                 "https://i.gkd.li/i/14305741",
                 "https://i.gkd.li/i/14317199"
               ],
-              "key": 1000860
+              "key": 1000862
             }
           ],
           "enable": false
@@ -19164,7 +19205,7 @@
           "enable": false,
           "rules": [
             {
-              "key": 1000861,
+              "key": 1000863,
               "fastQuery": true,
               "action": "back",
               "activityIds": [
@@ -19194,14 +19235,14 @@
               ]
             },
             {
-              "key": 1000862,
+              "key": 1000864,
               "fastQuery": true,
               "activityIds": ".ui.activity.HomeActivity",
               "matches": "@ViewGroup[clickable=true] - ViewGroup[childCount=3] >2 [text=\"其他\"]",
               "snapshotUrls": "https://i.gkd.li/i/15103543"
             },
             {
-              "key": 1000863,
+              "key": 1000865,
               "fastQuery": true,
               "activityIds": ".activity.NewPageMaskActivity",
               "matches": [
@@ -19214,7 +19255,7 @@
               ]
             },
             {
-              "key": 1000864,
+              "key": 1000866,
               "activityIds": [
                 ".ui.activity.HomeActivity",
                 ".ui.activity.MainFrameActivity"
@@ -19229,7 +19270,7 @@
               ]
             },
             {
-              "key": 1000865,
+              "key": 1000867,
               "matchTime": 10000,
               "actionMaximum": 1,
               "resetMatch": "app",
@@ -19238,7 +19279,7 @@
               "snapshotUrls": "https://i.gkd.li/i/17773799"
             },
             {
-              "key": 1000866,
+              "key": 1000868,
               "matchTime": 10000,
               "actionMaximum": 1,
               "resetMatch": "app",
@@ -19247,13 +19288,13 @@
               "snapshotUrls": "https://i.gkd.li/i/18375615"
             },
             {
-              "key": 1000867,
+              "key": 1000869,
               "activityIds": ".activity.NewPageActivity",
               "matches": "[desc=\"关闭按钮\"]",
               "snapshotUrls": "https://i.gkd.li/i/23383792"
             },
             {
-              "key": 1000868,
+              "key": 1000870,
               "fastQuery": true,
               "activityIds": ".ui.activity.HomeActivity",
               "matches": "@ViewGroup[width<86 && height<86][clickable=true][focusable=true][clickable=true] + ViewGroup [text=\"元\"]",
@@ -19261,7 +19302,7 @@
             },
             {
               "name": "下单后出现的弹窗",
-              "key": 1000869,
+              "key": 1000871,
               "activityIds": [
                 ".activity.NewPageMaskActivity",
                 ".ui.activity.HomeActivity"
@@ -19292,7 +19333,7 @@
                 "[text=\"跳过\"]"
               ],
               "snapshotUrls": "https://i.gkd.li/i/17450614",
-              "key": 1000870
+              "key": 1000872
             }
           ]
         },
@@ -19301,13 +19342,13 @@
           "name": "更新弹窗",
           "rules": [
             {
-              "key": 1000871,
+              "key": 1000873,
               "activityIds": "com.xunmeng.pinduoduo.activity.NewPageActivity",
               "matches": "[text*=\"新版本\"] - ImageView < LinearLayout < LinearLayout + ImageButton[clickable=true]",
               "snapshotUrls": "https://i.gkd.li/import/12642017"
             },
             {
-              "key": 1000872,
+              "key": 1000874,
               "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
               "matches": "@Image + Image +n [text=\"立即升级\"]",
               "snapshotUrls": "https://i.gkd.li/import/13195645"
@@ -19320,21 +19361,21 @@
           "name": "首页优惠弹窗",
           "rules": [
             {
-              "key": 1000873,
+              "key": 1000875,
               "name": "首页优惠弹窗1",
               "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
               "matches": "FrameLayout > FrameLayout > RelativeLayout[childCount=2] > @ImageView[id!=null][clickable=true][visibleToUser=true] + ImageView",
               "snapshotUrls": "https://i.gkd.li/import/12642015"
             },
             {
-              "key": 1000874,
+              "key": 1000876,
               "name": "首页优惠弹窗2",
               "activityIds": [],
               "matches": "View[id=null] > TextView + View > View +(4) View[clickable=true] > Image[id=null]",
               "snapshotUrls": "https://i.gkd.li/import/12642019"
             },
             {
-              "key": 1000875,
+              "key": 1000877,
               "name": "首页优惠弹窗3",
               "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
               "matches": "@ImageView < ViewGroup[clickable=true][visibleToUser=true] < ViewGroup + ViewGroup >n [text=\"开心收下\"]",
@@ -19348,21 +19389,21 @@
           "name": "活动弹窗",
           "rules": [
             {
-              "key": 1000876,
+              "key": 1000878,
               "name": "抽免单活动1",
               "activityIds": "com.xunmeng.pinduoduo.activity.NewPageActivity",
               "matches": "TextView[text=\"免单特权\"] < View < View +(5) View[clickable=true] > Image[id=null]",
               "snapshotUrls": "https://i.gkd.li/import/12642032"
             },
             {
-              "key": 1000877,
+              "key": 1000879,
               "name": "抽免单活动2",
               "activityIds": "com.xunmeng.pinduoduo.activity.NewPageActivity",
               "matches": "TextView[text$=\"抽免单\"] -(2) Image[id=null][clickable=true]",
               "snapshotUrls": "https://i.gkd.li/import/12642038"
             },
             {
-              "key": 1000878,
+              "key": 1000880,
               "name": "下单后追加订单",
               "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
               "matches": "@[text=\"关闭弹窗\"][clickable=true] + [text$=\"下单成功\"]",
@@ -19376,20 +19417,20 @@
           "name": "红包弹窗",
           "rules": [
             {
-              "key": 1000879,
+              "key": 1000881,
               "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
               "matches": "@ImageView[id=null][clickable=true] < ViewGroup + ViewGroup > ImageView + ViewGroup > ImageView +(2) FrameLayout > TextView[text=\"专属现金红包\"]",
               "snapshotUrls": "https://i.gkd.li/import/12642023"
             },
             {
-              "key": 1000880,
+              "key": 1000882,
               "activityIds": "com.xunmeng.pinduoduo.ui.activity.HomeActivity",
               "quickFind": true,
               "matches": "@ImageView[clickable=true] < ViewGroup + ViewGroup >n [text=\"送你大额现金\"]",
               "snapshotUrls": "https://i.gkd.li/import/13625441"
             },
             {
-              "key": 1000881,
+              "key": 1000883,
               "activityIds": "com.xunmeng.pinduoduo.activity.NewPageActivity",
               "matches": "[text=\"百亿补贴\"] > View > View > @View[clickable=true] +n [text^=\"立即领取\"]",
               "snapshotUrls": "https://i.gkd.li/import/13669963"
@@ -19471,7 +19512,7 @@
               "62": "u",
               "63": "e",
               "64": "]",
-              "key": 1000882
+              "key": 1000884
             }
           ],
           "snapshotUrls": [
@@ -19550,7 +19591,7 @@
               "61": "p",
               "62": "\"",
               "63": "]",
-              "key": 1000883
+              "key": 1000885
             },
             {
               "0": "@",
@@ -19615,7 +19656,7 @@
               "59": "p",
               "60": "\"",
               "61": "]",
-              "key": 1000884
+              "key": 1000886
             }
           ],
           "snapshotUrls": [
@@ -19710,7 +19751,7 @@
               "75": "到",
               "76": "\"",
               "77": "]",
-              "key": 1000885
+              "key": 1000887
             },
             {
               "0": "V",
@@ -19810,7 +19851,7 @@
               "94": "圈",
               "95": "\"",
               "96": "]",
-              "key": 1000886
+              "key": 1000888
             }
           ],
           "snapshotUrls": [
@@ -19889,7 +19930,7 @@
               "61": "i",
               "62": "e",
               "63": "w",
-              "key": 1000887
+              "key": 1000889
             }
           ],
           "snapshotUrls": "https://i.gkd.li/import/13178326"
@@ -19906,7 +19947,7 @@
           ],
           "rules": [
             {
-              "key": 1000888,
+              "key": 1000890,
               "name": "自动签到",
               "action": "clickCenter",
               "matches": [
@@ -19918,9 +19959,9 @@
               ]
             },
             {
-              "key": 1000889,
+              "key": 1000891,
               "preKeys": [
-                1000888
+                1000890
               ],
               "name": "在签到后关闭弹窗",
               "action": "clickCenter",
@@ -19941,7 +19982,7 @@
               "activityIds": "com.xunmeng.pinduoduo.activity.NewPageMaskActivity",
               "matches": "[id=\"com.xunmeng.pinduoduo:id/pdd\"] >7 [text=\"关闭弹窗\"]",
               "snapshotUrls": "https://i.gkd.li/import/13927594",
-              "key": 1000890
+              "key": 1000892
             }
           ],
           "enable": false
@@ -19958,12 +19999,12 @@
           "fastQuery": true,
           "matchTime": 10000,
           "actionMaximum": 1,
-          "actionMaximumKey": 1000891,
+          "actionMaximumKey": 1000893,
           "resetMatch": "app",
           "priorityTime": 10000,
           "rules": [
             {
-              "key": 1000891,
+              "key": 1000893,
               "excludeActivityIds": [
                 ".app.SearchActivity",
                 ".comment.ui.activity.CommentListActivity",
@@ -19982,7 +20023,7 @@
               ]
             },
             {
-              "key": 1000892,
+              "key": 1000894,
               "matches": "TextView[width<114 && height<67] - @View[clickable=true][visibleToUser=true][width<135] <3 FrameLayout[childCount=4][getChild(1).getChild(0).childCount=3] <2 FrameLayout[childCount=2][getChild(0).width=0] < [vid=\"show_layout\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/30968922",
@@ -19990,7 +20031,7 @@
               ]
             },
             {
-              "key": 1000893,
+              "key": 1000895,
               "matches": "@View[text=null][clickable=true][childCount=0][visibleToUser=true][width<200 && height<200] +(1,2) TextView[index=parent.childCount.minus(1)][childCount=0] <n FrameLayout[childCount>2][text=null][desc=null] >(n+6) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\"][visibleToUser=true]",
               "snapshotUrls": "https://i.gkd.li/i/30968922"
             }
@@ -20004,7 +20045,7 @@
           "fastQuery": true,
           "rules": [
             {
-              "key": 1000894,
+              "key": 1000896,
               "activityIds": [
                 ".feature.short_container_feature.ui.",
                 ".ContentActivity"
@@ -20029,7 +20070,7 @@
               ]
             },
             {
-              "key": 1000895,
+              "key": 1000897,
               "activityIds": [
                 ".ContentActivity",
                 ".feature.short_container_feature.ui.ShortContainerHostActivity"
@@ -20041,7 +20082,7 @@
               ]
             },
             {
-              "key": 1000896,
+              "key": 1000898,
               "activityIds": ".app.ui.activity.MainActivity",
               "matches": "@ImageView[clickable=true][childCount=0] < FrameLayout[childCount=1] - * > [text*=\"广告\" || text$=\"商品介绍\"]",
               "snapshotUrls": [
@@ -20052,7 +20093,7 @@
               ]
             },
             {
-              "key": 1000897,
+              "key": 1000899,
               "activityIds": [
                 ".app.ui.activity.MainActivity",
                 ".ContentActivity",
@@ -20069,7 +20110,7 @@
               ]
             },
             {
-              "key": 1000898,
+              "key": 1000900,
               "activityIds": ".app.ui.activity.MainActivity",
               "matches": "@ViewGroup[clickable=true][childCount=1] <3 ViewGroup < ViewGroup -(2,3) ViewGroup >2 [text*=\"广告\"]",
               "snapshotUrls": [
@@ -20078,7 +20119,7 @@
               ]
             },
             {
-              "key": 1000899,
+              "key": 1000901,
               "activityIds": ".feature.short_container_feature.ui.ShortContainerHostActivity",
               "matches": "@[vid=\"remove\"] - [vid=\"subtitle\"][text*=\"广告\"]",
               "snapshotUrls": [
@@ -20087,14 +20128,14 @@
               ]
             },
             {
-              "key": 1000900,
+              "key": 1000902,
               "preKeys": [
-                1000894,
-                1000895,
                 1000896,
                 1000897,
                 1000898,
-                1000899
+                1000899,
+                1000900,
+                1000901
               ],
               "name": "②点击[不感兴趣]",
               "activityIds": [
@@ -20121,7 +20162,7 @@
           "resetMatch": "app",
           "rules": [
             {
-              "key": 1000901,
+              "key": 1000903,
               "activityIds": [
                 ".app.ui.activity.MainActivity",
                 ".mix.activity.ContentMixProfileActivity",
@@ -20146,28 +20187,28 @@
           "fastQuery": true,
           "rules": [
             {
-              "key": 1000902,
+              "key": 1000904,
               "name": "会员页弹窗广告",
               "activityIds": ".app.ui.activity.MainActivity",
               "matches": "[vid=\"dismiss\"]",
               "snapshotUrls": "https://i.gkd.li/i/12707676"
             },
             {
-              "key": 1000903,
+              "key": 1000905,
               "name": "首页弹窗广告",
               "activityIds": ".app.ui.activity.AdAlphaVideoActivity",
               "matches": "[vid=\"tv_ad_close\"]",
               "snapshotUrls": "https://i.gkd.li/i/14648128"
             },
             {
-              "key": 1000904,
+              "key": 1000906,
               "name": "会员页红包弹窗",
               "activityIds": ".app.ui.activity.MainActivity",
               "matches": "[vid=\"floating_close_btn\"]",
               "snapshotUrls": "https://i.gkd.li/i/12647421"
             },
             {
-              "key": 1000905,
+              "key": 1000907,
               "action": "clickCenter",
               "activityIds": ".creatorcenter.CreatorCenterHostActivity",
               "matches": "View[text=\"关闭\"] > @[visibleToUser=true][text=\"关闭\"] <<n [vid=\"webview_bg\"]",
@@ -20181,7 +20222,7 @@
           "desc": "点击关闭",
           "rules": [
             {
-              "key": 1000906,
+              "key": 1000908,
               "name": "搜索栏上方广告",
               "fastQuery": true,
               "activityIds": ".app.ui.activity.MainActivity",
@@ -20193,7 +20234,7 @@
               "snapshotUrls": "https://i.gkd.li/i/14156887"
             },
             {
-              "key": 1000907,
+              "key": 1000909,
               "name": "评论区广告",
               "fastQuery": true,
               "activityIds": ".comment.ui.activity.CommentListActivity",
@@ -20202,7 +20243,7 @@
               "snapshotUrls": "https://i.gkd.li/i/20711018"
             },
             {
-              "key": 1000908,
+              "key": 1000910,
               "name": "优质答主推荐",
               "fastQuery": true,
               "activityIds": ".feature.short_container_feature.ui.ShortContainerHostActivity",
@@ -20218,7 +20259,7 @@
           "fastQuery": true,
           "rules": [
             {
-              "key": 1000909,
+              "key": 1000911,
               "activityIds": ".feature.short_container_feature.ui.ShortContainerHostActivity",
               "matches": "@[index=parent.childCount.minus(1)][clickable=true][width<150] -n [text^=\"知乎\" || text=\"创作者小助手\"][index!=2]",
               "snapshotUrls": [
@@ -20229,7 +20270,7 @@
               "excludeSnapshotUrls": "https://i.gkd.li/i/14232195"
             },
             {
-              "key": 1000910,
+              "key": 1000912,
               "activityIds": [
                 ".mix.activity.ContentMixProfileActivity",
                 ".mixshortcontainer.MixShortContainerActivity"
@@ -20252,7 +20293,7 @@
           "fastQuery": true,
           "rules": [
             {
-              "key": 1000911,
+              "key": 1000913,
               "name": "发现页面-右侧年卡折扣悬浮窗",
               "activityIds": ".app.ui.activity.MainActivity",
               "matches": [
@@ -20262,21 +20303,21 @@
               "snapshotUrls": "https://i.gkd.li/i/14296251"
             },
             {
-              "key": 1000912,
+              "key": 1000914,
               "name": "首页-右侧悬浮窗广告",
               "activityIds": ".app.ui.activity.MainActivity",
               "matches": "@ImageView[clickable=true][visibleToUser=true] + * >2 [text=\"广告\"]",
               "snapshotUrls": "https://i.gkd.li/i/14635636"
             },
             {
-              "key": 1000913,
+              "key": 1000915,
               "name": "回答页-底部关注悬浮窗",
               "activityIds": ".feature.short_container_feature.ui.ShortContainerHostActivity",
               "matches": "[vid=\"close_img\"]",
               "snapshotUrls": "https://i.gkd.li/i/14970008"
             },
             {
-              "key": 1000914,
+              "key": 1000916,
               "activityIds": ".mix.activity.ContentMixProfileActivity",
               "matches": "View[childCount=3] > @View[clickable=true][childCount=1][text=\"\"] > Image[childCount=0][text=\"\"] <<n [vid=\"view_content\"]",
               "exampleUrls": "https://e.gkd.li/6b9afb50-47a3-4426-a157-9b170b57c616",
@@ -20297,7 +20338,7 @@
           ],
           "rules": [
             {
-              "key": 1000915,
+              "key": 1000917,
               "name": "勾选[不再提醒]",
               "matches": "CheckBox[text=\"不再提醒\"][checked=false][clickable=true]",
               "exampleUrls": "https://m.gkd.li/57941037/728ea1cd-ca19-4de9-9e7e-eb2a3513f965",
@@ -20308,9 +20349,9 @@
             },
             {
               "preKeys": [
-                1000915
+                1000917
               ],
-              "key": 1000916,
+              "key": 1000918,
               "name": "点击[取消]",
               "matches": [
                 "[text=\"去应用市场\"]",
@@ -20331,7 +20372,7 @@
               "matches": "@[clickable=true] >2 [text=\"展开更多\"]",
               "exampleUrls": "https://m.gkd.li/57941037/09616b29-8a83-4f0f-9f8e-0100fa61738d",
               "snapshotUrls": "https://i.gkd.li/i/14974198",
-              "key": 1000917
+              "key": 1000919
             }
           ]
         },
@@ -20349,7 +20390,7 @@
                 "https://i.gkd.li/i/12647688",
                 "https://i.gkd.li/i/12707687"
               ],
-              "key": 1000918
+              "key": 1000920
             }
           ]
         },
@@ -20365,7 +20406,7 @@
               "matches": "@ViewGroup[clickable=true] - [text^=\"你对该内容下的评论氛围是否满意\"][visibleToUser=true]",
               "exampleUrls": "https://e.gkd.li/60674332-41a3-4a31-907e-7af6c23182bf",
               "snapshotUrls": "https://i.gkd.li/i/20473238",
-              "key": 1000919
+              "key": 1000921
             }
           ]
         },
@@ -20464,7 +20505,7 @@
               "82": "t",
               "83": "`",
               "84": "]",
-              "key": 1000920
+              "key": 1000922
             }
           ],
           "enable": false
@@ -20522,7 +20563,7 @@
               "43": "t",
               "44": "`",
               "45": "]",
-              "key": 1000921
+              "key": 1000923
             },
             {
               "0": "[",
@@ -20670,7 +20711,7 @@
               "142": "n",
               "143": "`",
               "144": "]",
-              "key": 1000922
+              "key": 1000924
             }
           ],
           "enable": false
@@ -20750,7 +20791,7 @@
               "65": "i",
               "66": "e",
               "67": "w",
-              "key": 1000923
+              "key": 1000925
             }
           ],
           "enable": false
@@ -20761,22 +20802,22 @@
           "desc": "赚稿费广告卡片,盐选推荐广告,知乎学课堂,汽车广告",
           "rules": [
             {
-              "key": 1000924,
+              "key": 1000926,
               "activityIds": "com.zhihu.android.app.ui.activity.MainActivity",
               "matches": "[id=\"com.zhihu.android:id/content\"] >2 TextView[text=\"不感兴趣\"][id=\"com.zhihu.android:id/title\"]"
             },
             {
-              "key": 1000925,
+              "key": 1000927,
               "activityIds": "com.zhihu.android.app.ui.activity.MainActivity",
               "matches": "TextView[text=`内容质量差`][id=`com.zhihu.android:id/tv_content`]"
             },
             {
-              "key": 1000926,
+              "key": 1000928,
               "activityIds": "com.zhihu.android.app.ui.activity.MainActivity",
               "matches": "@ImageView[id=`com.zhihu.android:id/menu`] < FrameLayout - * > TextView[text^=`广告`]"
             },
             {
-              "key": 1000927,
+              "key": 1000929,
               "activityIds": "com.zhihu.android.app.ui.activity.MainActivity",
               "matches": "@ImageView[id=null][clickable=true] -n TextView[text*=`广告`][index=0]"
             }
@@ -20788,28 +20829,28 @@
           "name": "分段广告-问题-回答列表-卡片广告",
           "rules": [
             {
-              "key": 1000928,
+              "key": 1000930,
               "activityIds": "com.zhihu.android.ContentActivity",
               "fastQuery": true,
               "matches": "@ImageView[clickable=true] -n [text=\"广告\"]",
               "snapshotUrls": "https://i.gkd.li/import/13849671"
             },
             {
-              "key": 1000929,
+              "key": 1000931,
               "activityIds": "com.zhihu.android.ContentActivity",
               "matches": "ImageView[id=null] + TextView[text!=null][id=null] + ViewGroup > ImageView[clickable=true]"
             },
             {
-              "key": 1000930,
+              "key": 1000932,
               "activityIds": "com.zhihu.android.ContentActivity",
               "fastQuery": true,
               "matches": "@ImageView[clickable=true] -3 * > [text=\"广告\"]",
               "snapshotUrls": "https://i.gkd.li/import/13849442"
             },
             {
-              "key": 1000931,
+              "key": 1000933,
               "preKeys": [
-                1000928
+                1000930
               ],
               "activityIds": "com.zhihu.android.ContentActivity",
               "fastQuery": true,
@@ -20828,16 +20869,16 @@
           ],
           "rules": [
             {
-              "key": 1000932,
+              "key": 1000934,
               "matches": "@Image + TextView[text$=`的广告`]"
             },
             {
-              "key": 1000933,
+              "key": 1000935,
               "matches": "TextView[text$=`的广告`] +n TextView[text=`×`][visibleToUser=true]",
               "snapshotUrls": "https://i.gkd.li/import/12864109"
             },
             {
-              "key": 1000934,
+              "key": 1000936,
               "activityIds": [
                 "com.zhihu.android.mix.activity.ContentMixProfileActivity"
               ],
@@ -20848,27 +20889,27 @@
               ]
             },
             {
-              "key": 1000935,
+              "key": 1000937,
               "matches": "TextView[text*=`赞同`][text*=`评论`] + TextView[text=`×`]"
             },
             {
-              "key": 1000936,
+              "key": 1000938,
               "matches": "TextView[text*=`回答`][text*=`关注`] + TextView[text=`×`]"
             },
             {
-              "key": 1000937,
+              "key": 1000939,
               "matches": "TextView[text$=`的广告`] - Image[id=null]"
             },
             {
-              "key": 1000938,
+              "key": 1000940,
               "matches": "TextView[text*=`点赞`][text*=`的回答`] +2 Image[id=null]"
             },
             {
-              "key": 1000939,
+              "key": 1000941,
               "matches": "TextView[text=\"\"] + Image[text=\"\"] + TextView[text=\"​\"] + Image[id=null][clickable=true]"
             },
             {
-              "key": 1000940,
+              "key": 1000942,
               "matches": "@ImageView[id=null][clickable=true] -(2) ViewGroup > [text$=\"广告\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/import/12647525"
@@ -20876,9 +20917,9 @@
             },
             {
               "preKeys": [
-                1000940
+                1000942
               ],
-              "key": 1000941,
+              "key": 1000943,
               "name": "反馈弹窗-点击“不感兴趣”",
               "matches": "[id=\"com.zhihu.android:id/recycler_view\"] > FrameLayout >(3) [text$=\"不感兴趣\"]",
               "snapshotUrls": [
@@ -20933,7 +20974,7 @@
               "36": "e",
               "37": "`",
               "38": "]",
-              "key": 1000942
+              "key": 1000944
             }
           ],
           "enable": false
@@ -21027,7 +21068,7 @@
               "80": "s",
               "81": "\"",
               "82": "]",
-              "key": 1000943
+              "key": 1000945
             }
           ],
           "enable": false
@@ -21159,7 +21200,7 @@
               "116": "u",
               "117": "e",
               "118": "]",
-              "key": 1000944
+              "key": 1000946
             }
           ],
           "snapshotUrls": [
@@ -21296,7 +21337,7 @@
               "120": "u",
               "121": "e",
               "122": "]",
-              "key": 1000945
+              "key": 1000947
             }
           ],
           "snapshotUrls": [
@@ -21397,7 +21438,7 @@
               "85": "s",
               "86": "\"",
               "87": "]",
-              "key": 1000946
+              "key": 1000948
             }
           ],
           "snapshotUrls": [
@@ -21537,7 +21578,7 @@
               "122": "u",
               "123": "e",
               "124": "]",
-              "key": 1000947
+              "key": 1000949
             }
           ],
           "snapshotUrls": [
@@ -21559,7 +21600,7 @@
               ],
               "exampleUrls": "https://m.gkd.li/101449500/11c26ab8-0b01-4345-8ea8-d4e97233b723",
               "snapshotUrls": "https://i.gkd.li/i/14156887",
-              "key": 1000948
+              "key": 1000950
             }
           ],
           "enable": false
@@ -21576,19 +21617,19 @@
           ],
           "rules": [
             {
-              "key": 1000949,
+              "key": 1000951,
               "name": "会员页广告弹窗",
               "matches": "[id=\"com.zhihu.android:id/dismiss\"]",
               "snapshotUrls": "https://i.gkd.li/i/12707676"
             },
             {
-              "key": 1000950,
+              "key": 1000952,
               "name": "首页广告弹窗",
               "matches": "[vid=\"tv_ad_close\"]",
               "snapshotUrls": "https://i.gkd.li/i/14648128"
             },
             {
-              "key": 1000951,
+              "key": 1000953,
               "name": "会员页红包弹窗",
               "matches": "[id=\"com.zhihu.android:id/floating_close_btn\"]",
               "snapshotUrls": "https://i.gkd.li/i/12647421"
@@ -21605,7 +21646,7 @@
           ],
           "rules": [
             {
-              "key": 1000952,
+              "key": 1000954,
               "anyMatches": [
                 "@[clickable=true][visibleToUser=true] -(1,2) TextView[childCount=0][id=null][text=null][desc=null] <n ViewGroup >n [text*=\"广告\"][childCount=0][id=null][desc=null]",
                 "ImageView < @[index=parent.childCount.minus(1)][clickable=true][width<150] <n ViewGroup + [childCount=2] >3 [text=\"广告\"]"
@@ -21646,7 +21687,7 @@
             {
               "matches": "[text=\"取消\"] <n * > [text=\"确认登录\"]",
               "snapshotUrls": "https://i.gkd.li/import/14341536",
-              "key": 1000953
+              "key": 1000955
             }
           ]
         },
@@ -21658,7 +21699,7 @@
           "actionMaximum": 1,
           "rules": [
             {
-              "key": 1000954,
+              "key": 1000956,
               "name": "氛围评价卡片",
               "fastQuery": true,
               "activityIds": ".comment.ui.activity.CommentListActivity",
@@ -21666,7 +21707,7 @@
               "snapshotUrls": "https://i.gkd.li/i/20473238"
             },
             {
-              "key": 1000955,
+              "key": 1000957,
               "name": "评论区广告",
               "fastQuery": true,
               "activityIds": ".comment.ui.activity.CommentListActivity",
@@ -21674,7 +21715,7 @@
               "snapshotUrls": "https://i.gkd.li/i/20711018"
             },
             {
-              "key": 1000956,
+              "key": 1000958,
               "name": "优质答主推荐",
               "fastQuery": true,
               "activityIds": "com.zhihu.android.feature.short_container_feature.ui.ShortContainerHostActivity",
@@ -21705,7 +21746,7 @@
                 "https://i.gkd.li/i/16187624",
                 "https://i.gkd.li/i/16484445"
               ],
-              "key": 1000957
+              "key": 1000959
             }
           ],
           "order": -10
@@ -21725,7 +21766,7 @@
                 "https://i.gkd.li/i/12785461",
                 "https://i.gkd.li/i/12775156"
               ],
-              "key": 1000958
+              "key": 1000960
             }
           ]
         },
@@ -21737,17 +21778,17 @@
           "activityIds": ".MainActivityV2",
           "rules": [
             {
-              "key": 1000959,
+              "key": 1000961,
               "matches": "[vid=\"ad_goods_mark_big\"]",
               "snapshotUrls": "https://i.gkd.li/i/12700222"
             },
             {
               "preKeys": [
-                1000959
+                1000961
               ],
               "matches": "[text=\"不感兴趣\"][id^=\"tv.danmaku.bili:id/reason\"]",
               "snapshotUrls": "https://i.gkd.li/i/12700243",
-              "key": 1000960
+              "key": 1000962
             }
           ]
         },
@@ -21767,7 +21808,7 @@
                 "https://i.gkd.li/i/31817499"
               ],
               "exampleUrls": "https://e.gkd.li/977a9ad8-63d6-4b7d-a5f8-78ba5632b91a",
-              "key": 1000961
+              "key": 1000963
             }
           ]
         },
@@ -21788,7 +21829,7 @@
               ],
               "excludeSnapshotUrls": "https://i.gkd.li/i/33745620",
               "exampleUrls": "https://e.gkd.li/abf8fe28-1d92-4603-9463-291f8ef66b92",
-              "key": 1000962
+              "key": 1000964
             }
           ]
         },
@@ -21805,7 +21846,7 @@
           ],
           "rules": [
             {
-              "key": 1000963,
+              "key": 1000965,
               "matches": "[text=\"忽略此版本的更新\"][checked=false]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/12649689",
@@ -21815,7 +21856,7 @@
             },
             {
               "preKeys": [
-                1000963
+                1000965
               ],
               "matches": "[vid=\"update_btn_cancel\"]",
               "snapshotUrls": [
@@ -21823,7 +21864,7 @@
                 "https://i.gkd.li/i/13212209",
                 "https://i.gkd.li/i/13228977"
               ],
-              "key": 1000964
+              "key": 1000966
             }
           ]
         },
@@ -21835,7 +21876,7 @@
           "activityIds": "com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity",
           "rules": [
             {
-              "key": 1000965,
+              "key": 1000967,
               "matchTime": 10000,
               "actionMaximum": 1,
               "activityIds": [
@@ -21850,13 +21891,13 @@
               ]
             },
             {
-              "key": 1000966,
+              "key": 1000968,
               "matches": "@[vid=\"close\"][visibleToUser=true] - [text$=\"免费领B站大会员\"]",
               "exampleUrls": "https://e.gkd.li/cd934dfc-666e-4562-8b77-aac95f73694e",
               "snapshotUrls": "https://i.gkd.li/i/18165189"
             },
             {
-              "key": 1000967,
+              "key": 1000969,
               "matches": "[desc=\"close\"] < @[clickable=true] <3 View <2 [childCount=4] < View <2 View < ComposeView < FrameLayout < [vid=\"fl_tab_pager_container\"]",
               "snapshotUrls": "https://i.gkd.li/i/31067294",
               "exampleUrls": "https://e.gkd.li/696de68a-489f-4d42-b652-afbdf7351145"
@@ -21871,7 +21912,7 @@
           "activityIds": "com.bilibili.bililive.room.ui.roomv3.LiveRoomActivityV3",
           "rules": [
             {
-              "key": 1000968,
+              "key": 1000970,
               "matches": "[vid=\"shopping_close\" || vid=\"live_game_card_close\" || vid=\"match_close\" || vid=\"iv_pop_rank_guide_card_close\" || vid=\"card_close\"][clickable=true]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/13200549",
@@ -21882,7 +21923,7 @@
               ]
             },
             {
-              "key": 1000969,
+              "key": 1000971,
               "forcedTime": 120000,
               "matches": "@[vid=\"close\" || vid=\"iv_close\"] - [vid=\"up_avatar\" || vid=\"gift_icon\" || vid=\"follow_container\"][visibleToUser=true]",
               "snapshotUrls": [
@@ -21892,7 +21933,7 @@
               ]
             },
             {
-              "key": 1000970,
+              "key": 1000972,
               "matchTime": 10000,
               "actionMaximum": 1,
               "matches": "@[clickable=true][visibleToUser=true] < [vid=\"pager\"] < FrameLayout[index=parent.childCount.minus(1)] <(2,3,4) [vid=\"vertical_container\"]",
@@ -21925,7 +21966,7 @@
                 "https://i.gkd.li/i/13614090",
                 "https://i.gkd.li/i/21578494"
               ],
-              "key": 1000971
+              "key": 1000973
             }
           ]
         },
@@ -21937,7 +21978,7 @@
           "activityIds": ".MainActivityV2",
           "rules": [
             {
-              "key": 1000972,
+              "key": 1000974,
               "matches": "[id$=\"ad_tint_frame\" || id$=\"root_container\" || id$=\"constraintLayout\"][visibleToUser=true] >(1,2,3) [vid=\"more\" || id=\"tv.danmaku.bili.adbiz:id/more\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/14083540",
@@ -21953,7 +21994,7 @@
               ]
             },
             {
-              "key": 1000973,
+              "key": 1000975,
               "matches": "[vid=\"card_content\"][getChild(1).getChild(1).vid=\"corner_hint_container\"][visibleToUser=true] >n [vid=\"inline_more\"]",
               "exampleUrls": "https://e.gkd.li/d3d37b4e-cda3-4ba6-8af3-7b45ac8efc10",
               "snapshotUrls": "https://i.gkd.li/i/17428126",
@@ -21961,10 +22002,10 @@
             },
             {
               "preKeys": [
-                1000972,
-                1000973
+                1000974,
+                1000975
               ],
-              "key": 1000974,
+              "key": 1000976,
               "name": "②点击[不感兴趣/内容过多]等",
               "matches": "@[clickable=true] > [text=\"此类内容过多\" || text=\"相似内容过多\" || text=\"不感兴趣\" || text=\"up主不感兴趣\" || text=\"对该up的直播不感兴趣\" || text=\"我不想看\" || text=\"引人不适\" || text=\"不喜欢此商品\"]",
               "snapshotUrls": [
@@ -21985,9 +22026,9 @@
             },
             {
               "preKeys": [
-                1000974
+                1000976
               ],
-              "key": 1000975,
+              "key": 1000977,
               "name": "③点击[xx内容过多]",
               "matches": "@FrameLayout[clickable=true] > [text=\"此类内容过多\" || text=\"相似内容过多\"][visibleToUser=true]",
               "exampleUrls": "https://e.gkd.li/2aba6082-1047-464e-959c-82ee62e492aa",
@@ -22010,7 +22051,7 @@
               "activityIds": ".MainActivityV2",
               "matches": "[text=\"开启个性化内容推荐\"] +3 [vid=\"close_button\"]",
               "snapshotUrls": "https://i.gkd.li/i/13448905",
-              "key": 1000976
+              "key": 1000978
             }
           ]
         },
@@ -22023,7 +22064,7 @@
           "forcedTime": 10000,
           "rules": [
             {
-              "key": 1000977,
+              "key": 1000979,
               "activityIds": [
                 ".MainActivityV2",
                 "com.bilibili.vip.web.VipWebActivity",
@@ -22041,7 +22082,7 @@
               ]
             },
             {
-              "key": 1000978,
+              "key": 1000980,
               "activityIds": [
                 ".MainActivityV2",
                 "com.bilibili.vip.web.VipWebActivity"
@@ -22056,7 +22097,13 @@
               "exampleUrls": "https://e.gkd.li/41a7f3ae-c01d-4f1e-a90a-5fefa4606393"
             },
             {
-              "key": 1000979,
+              "key": 1000981,
+              "activityIds": "com.bilibili.vip.web.VipWebActivity",
+              "matches": "@Button[desc=\"收起收银台\"] -2 [index=0][text*=\"套餐\"] < View < AlertDialog < View <5 View < WebView < WebView < [vid=\"webview\"]",
+              "snapshotUrls": "https://i.gkd.li/i/36318508"
+            },
+            {
+              "key": 1000982,
               "activityIds": "com.bilibili.vip.web.VipWebActivity",
               "matches": "@TextView[width<130 && height<130] - TextView[childCount=0][id=\"dialog-canvas\"] <<n [vid=\"webview\"]",
               "snapshotUrls": "https://i.gkd.li/i/23385023"
@@ -22077,7 +22124,7 @@
               "matches": "[vid=\"poster_share_cancel\"][visibleToUser=true]",
               "exampleUrls": "https://m.gkd.li/57941037/80e5730d-6634-4a0a-9c58-c57f7ad5e58c",
               "snapshotUrls": "https://i.gkd.li/i/15858057",
-              "key": 1000980
+              "key": 1000983
             }
           ]
         },
@@ -22089,7 +22136,7 @@
           "activityIds": "com.bilibili.search2.main.BiliMainSearchActivity",
           "rules": [
             {
-              "key": 1000981,
+              "key": 1000984,
               "name": "①点击右下角[菜单]",
               "matches": "[vid=\"ad_tint_frame\"] > [vid=\"more\"][clickable=true]",
               "exampleUrls": "https://e.gkd.li/e5dd30e7-e8dd-42bc-8953-23368e65cca4",
@@ -22101,7 +22148,7 @@
             },
             {
               "preKeys": [
-                1000981
+                1000984
               ],
               "name": "②点击[不感兴趣]",
               "matches": "@[clickable=true] > [text$=\"不感兴趣\" || text*=\"不想看\" || text$=\"质量差\"]",
@@ -22111,7 +22158,7 @@
                 "https://i.gkd.li/i/17964356",
                 "https://i.gkd.li/i/22657666"
               ],
-              "key": 1000982
+              "key": 1000985
             }
           ]
         },
@@ -22123,7 +22170,7 @@
           "activityIds": "com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity",
           "rules": [
             {
-              "key": 1000983,
+              "key": 1000986,
               "name": "广告/推广",
               "matches": "[id$=\"ad_tint_frame\"][visibleToUser=true] >(1,2) [vid=\"more\" || vid=\"more_layout\" || id=\"tv.danmaku.bili.adbiz:id/more\" || id=\"tv.danmaku.bili.adbiz:id/more_layout\"]",
               "snapshotUrls": [
@@ -22138,7 +22185,7 @@
               ]
             },
             {
-              "key": 1000984,
+              "key": 1000987,
               "name": "课堂/纪录片/游戏/直播",
               "matches": "[text=\"课堂\" || text=\"纪录片\" || text=\"游戏\" || vid=\"bottom_container\" || vid=\"live_lottie_layout\"][index=2] +n [vid=\"more\"][visibleToUser=true]",
               "snapshotUrls": [
@@ -22153,10 +22200,10 @@
               "exampleUrls": "https://e.gkd.li/f7a90a07-6c8e-4986-8306-f64db4412e36"
             },
             {
-              "key": 1000985,
+              "key": 1000988,
               "preKeys": [
-                1000983,
-                1000984
+                1000986,
+                1000987
               ],
               "name": "②点击[不感兴趣]",
               "matches": "@[clickable=true] > [text*=\"不感兴趣\" || text=\"相似内容过多\" || text*=\"不想看\" || text$=\"质量差\" || text=\"减少直播推荐\" || text=\"和当前视频无关\"]",
@@ -22175,24 +22222,24 @@
               ]
             },
             {
-              "key": 1000986,
+              "key": 1000989,
               "preKeys": [
-                1000983,
-                1000984
+                1000986,
+                1000987
               ],
               "name": "②点击[不感兴趣]2",
-              "actionCdKey": 1000985,
-              "actionMaximumKey": 1000985,
+              "actionCdKey": 1000988,
+              "actionMaximumKey": 1000988,
               "matches": "@[clickable=true] > [visibleToUser=true][text*=\"不感兴趣\" || text=\"相似内容过多\" || text*=\"不想看\" || text$=\"质量差\" || text=\"减少直播推荐\" || text=\"和当前视频无关\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/34722513"
               ]
             },
             {
-              "key": 1000987,
+              "key": 1000990,
               "preKeys": [
-                1000985,
-                1000986
+                1000988,
+                1000989
               ],
               "name": "③点击[关闭]",
               "anyMatches": [
@@ -22226,7 +22273,7 @@
                 "https://i.gkd.li/i/18164075",
                 "https://i.gkd.li/i/23325994"
               ],
-              "key": 1000988
+              "key": 1000991
             }
           ]
         },
@@ -22243,7 +22290,7 @@
           ],
           "rules": [
             {
-              "key": 1000989,
+              "key": 1000992,
               "matches": "@LinearLayout[clickable=true] > [text=\"展开更多评论\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/i/22572375",
@@ -22254,7 +22301,7 @@
               "exampleUrls": "https://e.gkd.li/e7b7167e-7623-4079-9f16-fd253f303074"
             },
             {
-              "key": 1000990,
+              "key": 1000993,
               "matches": "[text=\"展开更多评论\"] < @View[clickable=true][top<prev.bottom.plus(300)] <<n [vid=\"fl_tab_pager_container\"]",
               "snapshotUrls": "https://i.gkd.li/i/35903934"
             }
@@ -22273,7 +22320,7 @@
                 "https://i.gkd.li/i/22886739"
               ],
               "excludeSnapshotUrls": "https://i.gkd.li/i/23385023",
-              "key": 1000991
+              "key": 1000994
             }
           ]
         },
@@ -22303,7 +22350,7 @@
                 "https://i.gkd.li/i/23305281",
                 "https://i.gkd.li/i/23305275"
               ],
-              "key": 1000992
+              "key": 1000995
             }
           ]
         },
@@ -22322,7 +22369,7 @@
                 "https://i.gkd.li/i/23440560",
                 "https://i.gkd.li/i/28225187"
               ],
-              "key": 1000993
+              "key": 1000996
             }
           ]
         },
@@ -22336,7 +22383,7 @@
               "activityIds": "com.bilibili.bililive.room.ui.roomv3.LiveRoomActivityV3",
               "matches": "@[vid=\"live_combo_action_button\"] > [text=\"点赞\"]",
               "snapshotUrls": "https://i.gkd.li/i/25238947",
-              "key": 1000994
+              "key": 1000997
             }
           ]
         },
@@ -22352,7 +22399,7 @@
               "activityIds": "com.bilibili.bililive.room.ui.roomv3.LiveRoomActivityV3",
               "matches": "@[vid=\"live_combo_action_button\"] > [text=\"投喂\"]",
               "snapshotUrls": "https://i.gkd.li/i/25238945",
-              "key": 1000995
+              "key": 1000998
             }
           ]
         },
@@ -22366,7 +22413,7 @@
           "actionCd": 3000,
           "rules": [
             {
-              "key": 1000996,
+              "key": 1000999,
               "name": "①点击视频",
               "actionDelay": 1000,
               "activityIds": "com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity",
@@ -22378,9 +22425,9 @@
               "excludeSnapshotUrls": "https://i.gkd.li/i/30980761"
             },
             {
-              "key": 1000997,
+              "key": 1001000,
               "preKeys": [
-                1000996
+                1000999
               ],
               "name": "②点击[更多]",
               "activityIds": "com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity",
@@ -22388,17 +22435,17 @@
               "snapshotUrls": "https://i.gkd.li/i/25314223"
             },
             {
-              "key": 1000998,
+              "key": 1001001,
               "name": "②直接点击[更多]",
               "activityIds": "com.bilibili.video.story.StoryVideoActivity",
               "matches": "[vid=\"container_top_more\"][visibleToUser=true]",
               "snapshotUrls": "https://i.gkd.li/i/30979293"
             },
             {
-              "key": 1000999,
+              "key": 1001002,
               "preKeys": [
-                1000997,
-                1000998
+                1001000,
+                1001001
               ],
               "name": "③选择[1.25]倍速",
               "activityIds": [
@@ -22423,32 +22470,32 @@
           "actionCd": 3000,
           "rules": [
             {
-              "key": 1001000,
+              "key": 1001003,
               "name": "①点击视频",
               "actionDelay": 1000,
               "activityIds": "com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity",
               "matches": "[vid=\"video_container\"] >2 [vid=\"control_container\"][visibleToUser=true][childCount=0]"
             },
             {
-              "key": 1001001,
+              "key": 1001004,
               "preKeys": [
-                1001000
+                1001003
               ],
               "name": "②点击[更多]",
               "activityIds": "com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity",
               "matches": "[vid=\"toolbar_action_overflow\"][desc^=\"更多\"]"
             },
             {
-              "key": 1001002,
+              "key": 1001005,
               "name": "②直接点击[更多]",
               "activityIds": "com.bilibili.video.story.StoryVideoActivity",
               "matches": "[vid=\"container_top_more\"][visibleToUser=true]"
             },
             {
-              "key": 1001003,
+              "key": 1001006,
               "preKeys": [
-                1001001,
-                1001002
+                1001004,
+                1001005
               ],
               "name": "③选择[1.5]倍速",
               "activityIds": [
@@ -22473,32 +22520,32 @@
           "actionCd": 3000,
           "rules": [
             {
-              "key": 1001004,
+              "key": 1001007,
               "name": "①点击视频",
               "actionDelay": 1000,
               "activityIds": "com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity",
               "matches": "[vid=\"video_container\"] >2 [vid=\"control_container\"][visibleToUser=true][childCount=0]"
             },
             {
-              "key": 1001005,
+              "key": 1001008,
               "preKeys": [
-                1001004
+                1001007
               ],
               "name": "②点击[更多]",
               "activityIds": "com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity",
               "matches": "[vid=\"toolbar_action_overflow\"][desc^=\"更多\"]"
             },
             {
-              "key": 1001006,
+              "key": 1001009,
               "name": "②直接点击[更多]",
               "activityIds": "com.bilibili.video.story.StoryVideoActivity",
               "matches": "[vid=\"container_top_more\"][visibleToUser=true]"
             },
             {
-              "key": 1001007,
+              "key": 1001010,
               "preKeys": [
-                1001005,
-                1001006
+                1001008,
+                1001009
               ],
               "name": "③选择[2.0]倍速",
               "activityIds": [
@@ -22521,7 +22568,7 @@
           "activityIds": "com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity",
           "rules": [
             {
-              "key": 1001008,
+              "key": 1001011,
               "name": "①点击[展开]",
               "actionCd": 2000,
               "matches": "@Button[index=parent.childCount.minus(1)][clickable=true][desc*=\"展开\"] <n View[desc!=null] <n View[childCount>5] <n * <<3 ComposeView < [vid=\"comment_container\"]",
@@ -22529,9 +22576,9 @@
               "exampleUrls": "https://e.gkd.li/f3415817-7785-4f2f-a8c6-d3acf72cad47"
             },
             {
-              "key": 1001009,
+              "key": 1001012,
               "name": "②坐标点击[展开]",
-              "actionCdKey": 1001008,
+              "actionCdKey": 1001011,
               "position": {
                 "left": "width * 0.1",
                 "bottom": "height * 0.1"
@@ -22550,7 +22597,7 @@
               "activityIds": ".MainActivityV2",
               "matches": "[vid=\"animation_close\"][clickable=true]",
               "snapshotUrls": "https://i.gkd.li/i/25357810",
-              "key": 1001010
+              "key": 1001013
             }
           ]
         },
@@ -22573,7 +22620,7 @@
                 "https://i.gkd.li/i/25470098",
                 "https://i.gkd.li/i/27551046"
               ],
-              "key": 1001011
+              "key": 1001014
             }
           ]
         },
@@ -22587,7 +22634,7 @@
               "activityIds": ".ui.webview.MWebActivity",
               "matches": "@Image[text^=\"yellow-tip-close\"] <3 [childCount=3] <2 [id=\"app\"] < WebView < WebView < [vid=\"webview\"]",
               "snapshotUrls": "https://i.gkd.li/i/25563755",
-              "key": 1001012
+              "key": 1001015
             }
           ]
         },
@@ -22598,14 +22645,14 @@
           "fastQuery": true,
           "rules": [
             {
-              "key": 1001013,
+              "key": 1001016,
               "activityIds": "com.bilibili.upper.module.uppercenter.activity.UpperCenterMainActivity",
               "matches": "[vid=\"tv_expand\"][text*=\"展开\"][clickable=true][visibleToUser=true]",
               "snapshotUrls": "https://i.gkd.li/i/25563935",
               "excludeSnapshotUrls": "https://i.gkd.li/i/25563937"
             },
             {
-              "key": 1001014,
+              "key": 1001017,
               "activityIds": ".ui.webview.MWebActivity",
               "matches": "Image - @TextView[text=\"展开更多\"] < View[childCount=2][visibleToUser=true] <n [id=\"app\"] < WebView < WebView < [vid=\"webview\"]",
               "snapshotUrls": "https://i.gkd.li/i/25564200"
@@ -22623,7 +22670,7 @@
               "matches": "[vid=\"mall_home_newuser_coupon_close\"][clickable=true]",
               "snapshotUrls": "https://i.gkd.li/i/26240948",
               "exampleUrls": "https://e.gkd.li/027bbea9-3479-4c8c-a0b2-88fee8f03a85",
-              "key": 1001015
+              "key": 1001018
             }
           ]
         },
@@ -22643,7 +22690,7 @@
                 "https://i.gkd.li/i/32783449"
               ],
               "exampleUrls": "https://e.gkd.li/2fed6260-9cd4-4546-a8ea-de89fce88b5d",
-              "key": 1001016
+              "key": 1001019
             }
           ]
         },
@@ -22659,7 +22706,7 @@
               "matches": "[vid=\"design_bottom_sheet\"] >2 [vid=\"title\"][text=\"完善信息，获取精准推荐\"]",
               "snapshotUrls": "https://i.gkd.li/i/31165755",
               "exampleUrls": "https://e.gkd.li/d7565e98-d424-49e1-a137-6b7b46c48cc7",
-              "key": 1001017
+              "key": 1001020
             }
           ]
         },
@@ -22674,7 +22721,7 @@
               "matches": "[text^=\"中奖名单\"][visibleToUser=true] <(6-n) * <3 * - * -> @Image[desc=null][vid=null][text!=null][width<105 && height<104] <2 View[childCount=2] <<(1n-4) [id=\"app\"] < WebView <<(1n-4) [vid=\"browser\"]",
               "snapshotUrls": "https://i.gkd.li/i/34363614",
               "exampleUrls": "https://e.gkd.li/6559f724-c2e9-4f29-b13e-474ff78ead5d",
-              "key": 1001018
+              "key": 1001021
             }
           ]
         },
@@ -22688,7 +22735,7 @@
               "matches": "@[clickable=true] > [desc=\"关闭暂停页\"] + Button",
               "snapshotUrls": "https://i.gkd.li/i/35617837",
               "exampleUrls": "https://e.gkd.li/6caaac84-332b-4027-8f43-28cbf717c409",
-              "key": 1001019
+              "key": 1001022
             }
           ]
         },
@@ -22706,7 +22753,7 @@
                 "https://i.gkd.li/i/36207988"
               ],
               "exampleUrls": "https://e.gkd.li/66b0381d-5735-47c7-a852-fbd0abe254b2",
-              "key": 1001020
+              "key": 1001023
             }
           ]
         },
@@ -22719,7 +22766,7 @@
           "activityIds": "tv.danmaku.bili.MainActivityV2",
           "rules": [
             {
-              "key": 1001021,
+              "key": 1001024,
               "matches": "[id=`tv.danmaku.bili:id/ad_goods_mark_big`]",
               "snapshotUrls": "https://i.gkd.li/import/12700222"
             },
@@ -22727,7 +22774,7 @@
               "preKeys": 1,
               "matches": "[text=\"不感兴趣\"][id^=\"tv.danmaku.bili:id/reason\"]",
               "snapshotUrls": "https://i.gkd.li/import/12700243",
-              "key": 1001022
+              "key": 1001025
             }
           ],
           "enable": false
@@ -22744,7 +22791,7 @@
           ],
           "rules": [
             {
-              "key": 1001023,
+              "key": 1001026,
               "name": "点击广告卡片右侧菜单图标",
               "anyMatches": [
                 "@ImageView < FrameLayout[id=\"tv.danmaku.bili:id/more\" || id=\"tv.danmaku.bili:id/more_layout\"] <n * < FrameLayout[id=\"tv.danmaku.bili:id/ad_tint_frame\"]",
@@ -22761,7 +22808,7 @@
             },
             {
               "preKeys": 0,
-              "key": 1001024,
+              "key": 1001027,
               "name": "点击屏蔽广告",
               "matches": "TextView[text=\"不感兴趣\"||text=\"与视频内容不相关\"]",
               "snapshotUrls": [
@@ -22793,7 +22840,7 @@
                 "https://i.gkd.li/i/19260138",
                 "https://i.gkd.li/i/19402551"
               ],
-              "key": 1001025
+              "key": 1001028
             }
           ],
           "enable": false
@@ -22844,7 +22891,7 @@
               "30": "x",
               "31": "\"",
               "32": "]",
-              "key": 1001026
+              "key": 1001029
             }
           ],
           "snapshotUrls": [
@@ -22907,7 +22954,7 @@
               "37": "e",
               "38": "\"",
               "39": "]",
-              "key": 1001027
+              "key": 1001030
             }
           ],
           "snapshotUrls": "https://i.gkd.li/import/13200549",
@@ -22978,7 +23025,7 @@
               "48": "e",
               "49": "\"",
               "50": "]",
-              "key": 1001028
+              "key": 1001031
             }
           ],
           "snapshotUrls": [
@@ -22994,14 +23041,14 @@
           "activityIds": "tv.danmaku.bili.MainActivityV2",
           "rules": [
             {
-              "key": 1001029,
+              "key": 1001032,
               "name": "点击广告卡片右下角菜单按钮",
               "matches": "[id=\"tv.danmaku.bili:id/ad_tint_frame\"] [id=\"tv.danmaku.bili:id/more\"]",
               "snapshotUrls": "https://i.gkd.li/import/13256570"
             },
             {
               "preKeys": 0,
-              "key": 1001030,
+              "key": 1001033,
               "name": "点击[不感兴趣]",
               "matches": "@RelativeLayout > [text$=\"不感兴趣\"]",
               "snapshotUrls": [
@@ -23026,7 +23073,7 @@
                 "TextView[id=\"tv.danmaku.bili:id/close\"][text=\"暂不开启\"]"
               ],
               "snapshotUrls": "https://i.gkd.li/i/19402549",
-              "key": 1001031
+              "key": 1001034
             }
           ],
           "enable": false
@@ -23051,7 +23098,7 @@
                 "https://i.gkd.li/i/22573433",
                 "https://i.gkd.li/i/23786106"
               ],
-              "key": 1001032
+              "key": 1001035
             }
           ]
         },
@@ -23112,7 +23159,7 @@
               "45": "了",
               "46": "\"",
               "47": "]",
-              "key": 1001033
+              "key": 1001036
             }
           ],
           "snapshotUrls": "https://i.gkd.li/i/13746766",
@@ -23127,7 +23174,7 @@
           "activityIds": "tv.danmaku.bili.MainActivityV2",
           "rules": [
             {
-              "key": 1001034,
+              "key": 1001037,
               "matches": "[id=\"tv.danmaku.bili:id/ad_goods_mark_big\"]",
               "snapshotUrls": "https://i.gkd.li/i/12700222"
             },
@@ -23135,7 +23182,7 @@
               "preKeys": 1,
               "matches": "[text=\"不感兴趣\"][id^=\"tv.danmaku.bili:id/reason\"]",
               "snapshotUrls": "https://i.gkd.li/i/12700243",
-              "key": 1001035
+              "key": 1001038
             }
           ],
           "enable": false
@@ -23152,7 +23199,7 @@
           ],
           "rules": [
             {
-              "key": 1001036,
+              "key": 1001039,
               "name": "点击卡片广告右侧菜单图标",
               "matches": "FrameLayout[id=\"tv.danmaku.bili:id/ad_tint_frame\"] >n [id^=\"tv.danmaku.bili:id/more\"]",
               "snapshotUrls": [
@@ -23164,7 +23211,7 @@
             },
             {
               "preKeys": 0,
-              "key": 1001037,
+              "key": 1001040,
               "name": "点击屏蔽广告",
               "matches": "[id=\"tv.danmaku.bili:id/dislike_reasons\"] @RelativeLayout > [text*=\"不感兴趣\"]",
               "snapshotUrls": [
@@ -23181,7 +23228,7 @@
           "desc": "点击关闭",
           "rules": [
             {
-              "key": 1001038,
+              "key": 1001041,
               "fastQuery": true,
               "activityIds": "com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity",
               "matches": "FrameLayout[vid=\"more_layout\"] > ImageView",
@@ -23189,7 +23236,7 @@
               "snapshotUrls": "https://i.gkd.li/i/34298713"
             },
             {
-              "key": 1001039,
+              "key": 1001042,
               "preKeys": 0,
               "fastQuery": true,
               "activityIds": "com.bilibili.ship.theseus.detail.UnitedBizDetailsActivity",
@@ -23209,17 +23256,17 @@
           "activityIds": "tv.danmaku.bili.MainActivityV2",
           "rules": [
             {
-              "key": 1001040,
+              "key": 1001043,
               "matches": "[vid=\"ad_goods_mark_big\"]",
               "snapshotUrls": "https://i.gkd.li/import/12700222"
             },
             {
               "preKeys": [
-                1001040
+                1001043
               ],
               "matches": "[text=\"不感兴趣\"][id^=\"tv.danmaku.bili:id/reason\"]",
               "snapshotUrls": "https://i.gkd.li/import/12700243",
-              "key": 1001041
+              "key": 1001044
             }
           ]
         },
@@ -23230,7 +23277,7 @@
           "enable": false,
           "rules": [
             {
-              "key": 1001042,
+              "key": 1001045,
               "name": "点击广告卡片右侧菜单图标",
               "activityIds": [
                 "tv.danmaku.bili.MainActivityV2",
@@ -23286,9 +23333,9 @@
             },
             {
               "preKeys": [
-                1001042
+                1001045
               ],
-              "key": 1001043,
+              "key": 1001046,
               "fastQuery": true,
               "name": "点击[我不想看]",
               "activityIds": [
@@ -23304,10 +23351,10 @@
             },
             {
               "preKeys": [
-                1001042,
-                1001043
+                1001045,
+                1001046
               ],
-              "key": 1001044,
+              "key": 1001047,
               "fastQuery": true,
               "name": "点击[不感兴趣]",
               "activityIds": [
@@ -23353,9 +23400,9 @@
             },
             {
               "preKeys": [
-                1001044
+                1001047
               ],
-              "key": 1001045,
+              "key": 1001048,
               "name": "点击关闭",
               "fastQuery": true,
               "activityIds": [
@@ -23375,7 +23422,7 @@
               ]
             },
             {
-              "key": 1001046,
+              "key": 1001049,
               "name": "搜索结果-点击右下角[菜单]",
               "fastQuery": true,
               "activityIds": "com.bilibili.search2.main.BiliMainSearchActivity",
@@ -23387,9 +23434,9 @@
               ]
             },
             {
-              "key": 1001047,
+              "key": 1001050,
               "preKeys": [
-                1001046
+                1001049
               ],
               "name": "搜索结果-点击[不感兴趣]",
               "fastQuery": true,
@@ -23415,7 +23462,7 @@
               "activityIds": ".MainActivityV2",
               "matches": "[vid=\"design_bottom_sheet\"] >2 [vid=\"title\"][text=\"完善信息，获取精准推荐\"]",
               "snapshotUrls": "https://i.gkd.li/i/31165755",
-              "key": 1001048
+              "key": 1001051
             }
           ]
         },
@@ -23426,7 +23473,7 @@
           "enable": false,
           "rules": [
             {
-              "key": 1001049,
+              "key": 1001052,
               "activityIds": ".ui.webview.MWebActivity",
               "fastQuery": true,
               "matches": [
@@ -23552,7 +23599,7 @@
               "102": "闭",
               "103": "`",
               "104": "]",
-              "key": 1001050
+              "key": 1001053
             }
           ],
           "snapshotUrls": [
@@ -23574,7 +23621,7 @@
           ],
           "rules": [
             {
-              "key": 1001051,
+              "key": 1001054,
               "name": "点击广告卡片右侧菜单图标",
               "matches": "FrameLayout[id=\"tv.danmaku.bili:id/ad_tint_frame\"] >n [id^=\"tv.danmaku.bili:id/more\"]",
               "snapshotUrls": [
@@ -23586,7 +23633,7 @@
             },
             {
               "preKeys": 0,
-              "key": 1001052,
+              "key": 1001055,
               "name": "点击屏蔽广告",
               "matches": "[id=\"tv.danmaku.bili:id/dislike_reasons\"] @RelativeLayout > [text*=\"不感兴趣\"]",
               "snapshotUrls": [
@@ -23609,7 +23656,7 @@
           ],
           "rules": [
             {
-              "key": 1001053,
+              "key": 1001056,
               "matches": "[id=\"tv.danmaku.bili:id/update_btn_cancel\"]",
               "snapshotUrls": [
                 "https://i.gkd.li/import/12649689",
@@ -23691,7 +23738,7 @@
               "57": "n",
               "58": "\"",
               "59": "]",
-              "key": 1001054
+              "key": 1001057
             }
           ],
           "snapshotUrls": "https://i.gkd.li/import/13448905",
