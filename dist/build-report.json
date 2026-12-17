@@ -9,8 +9,8 @@
     {
       "name": "Lin-arm/GKD_subscription",
       "ok": true,
-      "upstreamVersion": 666,
-      "kb": 1285
+      "upstreamVersion": 667,
+      "kb": 1287
     },
     {
       "name": "ganlinte/GKD-subscription",
@@ -27,8 +27,8 @@
     {
       "name": "YaChengMu/gkd_subscription_min",
       "ok": true,
-      "upstreamVersion": 157,
-      "kb": 317
+      "upstreamVersion": 158,
+      "kb": 324
     },
     {
       "name": "VolcanoSAhrimp/gkd-rule",
@@ -77,7 +77,7 @@
     },
     "appGroupsByCategory": {
       "局部广告": 112,
-      "全屏广告": 159,
+      "全屏广告": 160,
       "权限提示": 50,
       "通知提示": 12,
       "开屏": 17,
@@ -951,54 +951,58 @@
           },
           {
             "key": 3,
-            "name": "权限提示-通知权限"
+            "name": "全屏广告-卡券兑换成功弹窗"
           },
           {
             "key": 4,
-            "name": "权限提示-请求获取剪贴板权限弹窗"
+            "name": "权限提示-通知权限"
           },
           {
             "key": 5,
-            "name": "局部广告-右侧悬浮小图标"
+            "name": "权限提示-请求获取剪贴板权限弹窗"
           },
           {
             "key": 6,
-            "name": "评价提示-请求好评弹窗"
+            "name": "局部广告-右侧悬浮小图标"
           },
           {
             "key": 7,
-            "name": "权限提示-通讯录权限申请弹窗"
+            "name": "评价提示-请求好评弹窗"
           },
           {
             "key": 8,
-            "name": "权限提示-定位权限"
+            "name": "权限提示-通讯录权限申请弹窗"
           },
           {
             "key": 9,
-            "name": "全屏广告-关闭更新弹窗"
+            "name": "权限提示-定位权限"
           },
           {
             "key": 10,
-            "name": "全屏广告-首页广告弹窗"
+            "name": "全屏广告-关闭更新弹窗"
           },
           {
             "key": 11,
-            "name": "全屏广告-请求推送通知弹窗"
+            "name": "全屏广告-首页广告弹窗"
           },
           {
             "key": 12,
-            "name": "全屏广告-请求获取剪贴板权限弹窗"
+            "name": "全屏广告-请求推送通知弹窗"
           },
           {
             "key": 13,
-            "name": "全屏广告-请求好评弹窗"
+            "name": "全屏广告-请求获取剪贴板权限弹窗"
           },
           {
             "key": 14,
-            "name": "请求推送通知弹窗"
+            "name": "全屏广告-请求好评弹窗"
           },
           {
             "key": 15,
+            "name": "请求推送通知弹窗"
+          },
+          {
+            "key": 16,
             "name": "右侧悬浮小图标"
           }
         ]
