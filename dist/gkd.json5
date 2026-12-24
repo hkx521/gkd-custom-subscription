@@ -5,7 +5,7 @@
   description: 'GitHub Actions 每日从多个社区订阅源合并去重：保留全部全局规则组 + 白名单 App 的全部专项规则组（筛选策略见 config.mjs 的 groupPolicy）。',
   supportUri: 'https://github.com/hkx521/gkd-custom-subscription',
   checkUpdateUrl: 'https://raw.githubusercontent.com/hkx521/gkd-custom-subscription/main/dist/gkd.version.json5',
-  version: 1790898032,
+  version: 1790898033,
   globalGroups: [
     {
       key: 0,
@@ -22280,7 +22280,7 @@
                 1000992,
               ],
               name: '②点击[不感兴趣]',
-              matches: '@[clickable=true] > [text*="不感兴趣" || text="相似内容过多" || text*="不想看" || text$="质量差" || text="减少直播推荐" || text="和当前视频无关"]',
+              matches: '@[clickable=true] > [text*="不感兴趣" || text="相似内容过多" || text*="不想看" || text$="质量差" || text="减少直播推荐" || text="和当前视频无关" || text="不喜欢此商品"]',
               exampleUrls: 'https://e.gkd.li/23937c2d-379c-4fb5-aaee-7295bcf0afca',
               snapshotUrls: [
                 'https://i.gkd.li/i/17676025',
@@ -22293,6 +22293,7 @@
                 'https://i.gkd.li/i/24336415',
                 'https://i.gkd.li/i/28659010',
                 'https://i.gkd.li/i/30885647',
+                'https://i.gkd.li/i/36809333',
               ],
             },
             {
