@@ -5,7 +5,7 @@
   "description": "GitHub Actions 每日从多个社区订阅源合并去重：保留全部全局规则组 + 白名单 App 的全部专项规则组（筛选策略见 config.mjs 的 groupPolicy）。",
   "supportUri": "https://github.com/hkx521/gkd-custom-subscription",
   "checkUpdateUrl": "https://raw.githubusercontent.com/hkx521/gkd-custom-subscription/main/dist/gkd.version.json5",
-  "version": 1790898033,
+  "version": 1790898034,
   "globalGroups": [
     {
       "key": 0,
@@ -87,14 +87,17 @@
         },
         {
           "key": 1001065,
-          "matches": "@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount>3][parent.desc=\"virtualNode\"] >(4,5) [text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\" || text=\"向上滑动\" || text*=\"落地页\" || text*=\"三方APP\"][visibleToUser=true]",
+          "matches": "@ImageView[visibleToUser=true] < [childCount=1][width<200 && height<200] < ViewGroup[width>=720] <n ViewGroup[id=null][text=null][desc.length=6][childCount>3][parent.desc=\"virtualNode\"] >(3,4,5) [text=\"广告\" || text*=\"第三方应用\" || text*=\"扭动手机\" || text*=\"点击或上滑\" || text*=\"省钱好物\" || text*=\"扭一扭\" || text=\"向上滑动\" || text*=\"落地页\" || text*=\"三方APP\"][visibleToUser=true]",
           "snapshotUrls": [
+            "https://i.gkd.li/i/28050323",
+            "https://i.gkd.li/i/27380329",
             "https://i.gkd.li/i/32141142",
             "https://i.gkd.li/i/32436976",
             "https://i.gkd.li/i/32437199",
             "https://i.gkd.li/i/35126957",
             "https://i.gkd.li/i/33348748",
-            "https://i.gkd.li/i/35778200"
+            "https://i.gkd.li/i/35778200",
+            "https://i.gkd.li/i/36686114"
           ]
         }
       ],
@@ -17479,12 +17482,13 @@
             },
             {
               "key": 1000746,
-              "matches": "Button[text=\"立即安装\" || text=\"Install now\"] + Button[text=\"稍后再说\" || text=\"Later\"]",
+              "matches": "Button[text=\"立即安装\" || text=\"Install now\" || text=\"立即升级\"] + Button[text=\"稍后再说\" || text=\"Later\"]",
               "exampleUrls": "https://e.gkd.li/7064a569-fcdd-44e2-b4d1-c55e093f4a02",
               "snapshotUrls": [
                 "https://i.gkd.li/i/15283162",
                 "https://i.gkd.li/i/30352967",
-                "https://i.gkd.li/i/32207987"
+                "https://i.gkd.li/i/32207987",
+                "https://i.gkd.li/i/36845898"
               ]
             }
           ]

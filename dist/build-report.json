@@ -9,8 +9,8 @@
     {
       "name": "Lin-arm/GKD_subscription",
       "ok": true,
-      "upstreamVersion": 670,
-      "kb": 1293
+      "upstreamVersion": 671,
+      "kb": 1294
     },
     {
       "name": "ganlinte/GKD-subscription",
@@ -27,8 +27,8 @@
     {
       "name": "YaChengMu/gkd_subscription_min",
       "ok": true,
-      "upstreamVersion": 158,
-      "kb": 324
+      "upstreamVersion": 159,
+      "kb": 328
     },
     {
       "name": "VolcanoSAhrimp/gkd-rule",
